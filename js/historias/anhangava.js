@@ -3,7 +3,7 @@ window.HISTORIAS.anhangava = {
   id: "anhangava", titulo: "Acampamento no Anhangava", inicio: "chegada",
   nos: {
     chegada: { nome: "Onde montar as barracas",
-      texto: `Sexta-feira, 18h. A Tropa Sênior Anhangava chega para o acampamento de fim de semana numa área de camping na base do Morro do Anhangava, em Quatro Barras. Vieram a patrulha Olimpo (Akemi, Laura, Heloísa e Bia) e a patrulha Caratuva (Chico, Henrique, Arthur, João e Júlia). A Guinevere avisou que chega no sábado de manhã.
+      texto: `Sexta-feira, 18h. A Tropa Sênior Anhangava chega para o acampamento de fim de semana numa área de camping na base do Morro do Anhangava, em Quatro Barras. Vieram a patrulha Olimpo (Akemi, Laura, Heloísa, Bia e Arthur) e a patrulha Caratuva (Chico, Henrique, João, Júlia e Guinever, que aparece de vez em quando). A Guinever avisou que chega no sábado de manhã.
 
       O chefe Júnior te chama: "Você é o monitor de serviço deste fim de semana. Escolhe onde as patrulhas vão montar as barracas e me avisa." Tem três opções de lugar:
 
@@ -19,7 +19,7 @@ window.HISTORIAS.anhangava = {
       ] },
 
     fogo: { nome: "O fogo da janta",
-      texto: `Hora de fazer a janta. O Chico, que tem duas Escoteiro de Ouro, já está empolgado juntando gravetos para acender um fogo. O mato em volta está seco: não chove há duas semanas e venta um pouco.
+      texto: `Hora de fazer a janta. O Chico, que tem a Lis de Ouro e o Cruzeiro do Sul, já está empolgado juntando gravetos para acender um fogo. O mato em volta está seco: não chove há duas semanas e venta um pouco.
 
       O regulamento do camping, num papel plastificado na entrada, diz que fogueira só é permitida nos fogões de tijolo marcados. Tem um desses fogões a uns 100 metros. As patrulhas também trouxeram um fogareiro a gás.`,
       licao: "Respeite as regras do lugar e o tempo: mato seco e vento são a receita de um incêndio. O fogareiro é o mais seguro e o de menor impacto. Fogo, só em local autorizado, com área limpa em volta e água por perto.",
@@ -62,7 +62,7 @@ window.HISTORIAS.anhangava = {
       ] },
 
     comida: { nome: "A comida e os bichos",
-      texto: s => `Sábado de manhã. ${s.flags.alaga ? "Depois da noite agitada, as barracas foram para a área alta. " : ""}A Guinevere chegou cedo, trazendo pão caseiro. Ao organizar a cozinha, você percebe que, na noite passada, o João deixou um pacote de bolacha e um pote de doce de leite aberto dentro da barraca da Caratuva. De manhã, havia pegadas pequenas em volta e um rasgo na lona.
+      texto: s => `Sábado de manhã. ${s.flags.alaga ? "Depois da noite agitada, as barracas foram para a área alta. " : ""}A Guinever chegou cedo, trazendo pão caseiro. Ao organizar a cozinha, você percebe que, na noite passada, o João deixou um pacote de bolacha e um pote de doce de leite aberto dentro da barraca da Caratuva. De manhã, havia pegadas pequenas em volta e um rasgo na lona.
 
       O chefe Andrei diz que deve ter sido um gambá ou um quati, que são comuns por ali.`,
       licao: "Comida dentro da barraca atrai animais, que rasgam a lona e podem morder. Guarde a comida bem fechada, longe das barracas (numa caixa ou pendurada) e recolha o lixo. Nunca alimente animais silvestres: eles se acostumam e ficam agressivos.",
@@ -83,7 +83,7 @@ window.HISTORIAS.anhangava = {
       escolhas: [
         { t: "Fazer a verificação completa mesmo assim: conferir o nó de oito, a sobra da corda, as fivelas da cadeirinha e o mosquetão do freio.", pts: 10, vai: "jogo",
           fb: "Você nota que o oito não estava completo: a corda tinha voltado só até a metade. O Arthur refaz o nó, fica vermelho e agradece." },
-        { t: "Confiar no Arthur. Ele é Escoteiro de Ouro e disse que conferiu.", pts: 0, ef: { saude: -40, moral: -30 }, flag: "queda", vai: "jogo",
+        { t: "Confiar no Arthur. Ele tem a Lis de Ouro e disse que conferiu.", pts: 0, ef: { saude: -40, moral: -30 }, flag: "queda", vai: "jogo",
           fb: "Três metros acima, o Arthur escorrega. O nó incompleto desliza e se desfaz. Ele cai no chão de costas." },
         { t: "Pedir para o chefe Andrei conferir, porque ele é o responsável.", pts: 6, vai: "jogo",
           fb: "O chefe Andrei acha o erro e refaz o nó, mas diz: 'A verificação do parceiro é sua também. Eu não vou estar sempre aqui.'" },
@@ -101,14 +101,14 @@ window.HISTORIAS.anhangava = {
       ] },
 
     jogo_noite: { nome: "O jogo noturno",
-      texto: s => `${s.flags.bichos ? "Durante a noite, um quati rouba um pacote de macarrão da mochila do Henrique e morde a mão dele quando ele tenta pegar de volta. A chefe Adriana limpa a mordida e diz que ele vai precisar ir ao posto de saúde por causa da raiva. " : ""}Sábado à noite tem jogo noturno com lanternas na mata em volta do camping. Na hora de voltar, você faz a contagem: está faltando a Júlia. A dupla dela era a Guinevere, que diz que se separou dela "uns dez minutos atrás, perto da trilha do morro". A Akemi sugere que todo mundo se espalhe pela mata gritando o nome dela.`,
+      texto: s => `${s.flags.bichos ? "Durante a noite, um quati rouba um pacote de macarrão da mochila do Henrique e morde a mão dele quando ele tenta pegar de volta. A chefe Adriana limpa a mordida e diz que ele vai precisar ir ao posto de saúde por causa da raiva. " : ""}Sábado à noite tem jogo noturno com lanternas na mata em volta do camping. Na hora de voltar, você faz a contagem: está faltando a Júlia. A dupla dela era a Guinever, que diz que se separou dela "uns dez minutos atrás, perto da trilha do morro". A Akemi sugere que todo mundo se espalhe pela mata gritando o nome dela.`,
       licao: "Alguém sumiu: não crie mais pessoas perdidas. Avise a chefia imediatamente, mantenha a tropa reunida num ponto fixo, use sinais sonoros (3 apitos = socorro) e deixe a busca organizada para os chefes, em duplas e com área definida. Quem está perdido deve ficar parado e apitar.",
       escolhas: [
         { t: "Avisar o chefe Júnior na hora, manter a tropa reunida e com a luz acesa no ponto de encontro e dar três apitos longos de tempos em tempos.", pts: 10, vai: "fim",
           fb: "Os chefes organizam a busca em duplas. Em 15 minutos, a Júlia responde com três apitos: ela tinha ficado parada ao lado de uma árvore quando percebeu que estava perdida, como aprendeu." },
         { t: "Seguir a ideia da Akemi: todos se espalham pela mata chamando a Júlia.", pts: 2, ef: { moral: -20 }, flag: "maisPerdidos", vai: "fim",
           fb: "A Júlia é encontrada, mas agora são o João e a Bia que não voltaram. A busca dura mais uma hora." },
-        { t: "Ir você e a Guinevere até o lugar onde as duas se separaram, sem avisar ninguém para não assustar a tropa.", pts: 4, flag: "semAvisar", vai: "fim",
+        { t: "Ir você e a Guinever até o lugar onde as duas se separaram, sem avisar ninguém para não assustar a tropa.", pts: 4, flag: "semAvisar", vai: "fim",
           fb: "Vocês encontram a Júlia. Mas, quando voltam, o chefe Júnior está pálido: ele percebeu que três pessoas tinham sumido." },
       ] },
 
