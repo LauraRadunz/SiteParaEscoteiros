@@ -5,8 +5,8 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;",
 
 /* ---------- fotos da Wikipédia (carregadas no navegador) ---------- */
 const cacheFotos = {};
-function lerCache(k) { try { return JSON.parse(localStorage.getItem("foto:" + k)); } catch { return null; } }
-function salvarCache(k, v) { try { localStorage.setItem("foto:" + k, JSON.stringify(v)); } catch {} }
+function lerCache(k) { try { return JSON.parse(localStorage.getItem("foto3:" + k)); } catch { return null; } }
+function salvarCache(k, v) { try { localStorage.setItem("foto3:" + k, JSON.stringify(v)); } catch {} }
 async function buscarFoto(lista) {
   const chave = lista.join("|");
   if (cacheFotos[chave]) return cacheFotos[chave];
@@ -19,7 +19,7 @@ async function buscarFoto(lista) {
       const j = await r.json();
       const src = j.thumbnail?.source || j.originalimage?.source;
       if (src) {
-        const res = { src: src.replace(/\/\d+px-/, "/640px-"), link: j.content_urls?.desktop?.page };
+        const res = { src, orig: j.originalimage?.source, link: j.content_urls?.desktop?.page };
         salvarCache(chave, res);
         return (cacheFotos[chave] = res);
       }
@@ -36,12 +36,11 @@ function carregarFotos(raiz = document) {
     const f = await buscarFoto(el.dataset.wiki.split("|"));
     if (!f) return;
     const img = new Image();
-    img.alt = ""; img.loading = "lazy";
-    img.onload = () => { img.classList.add("ok"); el.querySelector(".ph")?.remove(); };
-    img.onerror = () => { img.src = f.src.replace("/640px-", "/320px-"); };
+    img.alt = ""; img.referrerPolicy = "no-referrer";
+    img.onload = () => { img.classList.add("ok"); el.querySelector(".ph")?.remove(); el.insertAdjacentHTML("beforeend", `<span class="credito">Wikimedia</span>`); };
+    img.onerror = () => { if (f.orig && img.src !== f.orig) img.src = f.orig; else img.remove(); };
     img.src = f.src;
     el.prepend(img);
-    el.insertAdjacentHTML("beforeend", `<span class="credito">Wikimedia</span>`);
   });
 }
 
