@@ -2,10 +2,11 @@
 (() => {
   const { paginas, app, esc } = window.Rumo;
   const LISTA = [
-    { id: "itupava", nivel: "medio", rotulo: "Médio", emoji: "⛰️", titulo: "Caminho do Itupava", resumo: "Uma travessia pela Serra do Mar com previsão de chuva, um tornozelo torcido e um rio que não para de subir." },
     { id: "anhangava", nivel: "facil", rotulo: "Fácil", emoji: "🏕️", titulo: "Acampamento no Anhangava", resumo: "A Tropa Sênior Anhangava acampa na base do morro e você é o monitor de serviço. Barracas, fogo, escalada e um jogo noturno que não sai como planejado." },
+    { id: "itupava", nivel: "medio", rotulo: "Médio", emoji: "⛰️", titulo: "Caminho do Itupava", resumo: "Uma travessia pela Serra do Mar com previsão de chuva, um tornozelo torcido e um rio que não para de subir." },
     { id: "picoparana", nivel: "dificil", rotulo: "Difícil", emoji: "🏔️", titulo: "Neblina no Pico Paraná", resumo: "Ataque ao cume mais alto do Sul do Brasil com uma frente fria chegando. Neblina, grampos molhados, navegação e hipotermia." },
-    { id: null, nivel: "extremo", rotulo: "Meu Deus", emoji: "🌊", titulo: "Cabeça d'água no Regional", resumo: "Em breve." },
+    { id: "cabeca", nivel: "extremo", rotulo: "Meu Deus", emoji: "🌊", titulo: "Cabeça d'água no Regional", resumo: "Céu estrelado, relâmpagos na serra e mais de cem crianças dormindo na beira do rio. Cada minuto de dúvida custa caro." },
+    { id: null, secreto: true, nivel: "secreto", rotulo: "??? Nível secreto", emoji: "⚜️", titulo: "Jamboree: Código Vermelho", resumo: "40 mil escoteiros. 150 países. Um apagão total no meio da noite. E a Tropa Anhangava no centro de tudo." },
   ];
   const MEDIDORES = { saude: "❤️ Saúde", moral: "🔥 Moral", tempo: "☀️ Luz do dia" };
   let H, est;
@@ -14,9 +15,9 @@
     if (id && window.HISTORIAS?.[id]) return iniciar(id);
     app.innerHTML = `<div class="secao-topo"><h2>Modo História</h2>
       <p>Você é o monitor. Cada decisão muda o rumo da aventura e vale pontos. Não existe volta: escolheu, viveu as consequências. No final você vê sua nota e o que deveria ter feito.</p></div>
-      <div class="historias-lista">${LISTA.map(h => `<div class="hist-card revela ${h.id ? "" : "bloqueada"}"><span class="emoji">${h.emoji}</span>
+      <div class="historias-lista">${LISTA.map(h => `<div class="hist-card revela ${h.secreto ? "secreta" : h.id ? "" : "bloqueada"}"><span class="emoji">${h.emoji}</span>
         <span class="nivel ${h.nivel}">${h.rotulo}</span><h3>${h.titulo}</h3><p>${h.resumo}</p>
-        ${h.id ? `<a class="btn" href="#historias/${h.id}">Começar</a>` : `<span class="tag">🔒 Próxima etapa</span>`}</div>`).join("")}</div>`;
+        ${h.id ? `<a class="btn" href="#historias/${h.id}">Começar</a>` : (h.secreto ? `<span class="cadeado">🔒 BLOQUEADA · em breve...</span>` : `<span class="tag">🔒 Próxima etapa</span>`)}</div>`).join("")}</div>`;
   };
 
   function iniciar(id) {

@@ -205,3 +205,20 @@ main{position:relative;z-index:2;max-width:1120px;margin:0 auto;padding:0 clamp(
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .autoria{font-family:"Cormorant Garamond",serif;font-size:1.2rem}
 .autoria b{color:var(--ouro)}
+/* card secreto */
+.hist-card.secreta{grid-column:1/-1;background:radial-gradient(ellipse at 30% 0%,#4a1410,#120a06 70%);color:#f1e4c3;border:2px solid var(--ouro);
+  box-shadow:0 0 0 1px #000,0 10px 40px rgba(156,74,31,.5);text-align:center;padding:2.2rem 1.5rem}
+.hist-card.secreta h3{color:var(--ouro);font-size:clamp(1.8rem,5vw,2.8rem);letter-spacing:.04em;animation:glitch 4s infinite;margin:.4rem 0}
+.hist-card.secreta p{max-width:520px;margin:0 auto 1rem;filter:blur(.4px);opacity:.85}
+.hist-card.secreta .emoji{opacity:.08;font-size:10rem;right:auto;left:50%;top:50%;transform:translate(-50%,-50%);animation:pulsa 3s ease-in-out infinite}
+.hist-card.secreta::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 40%,rgba(255,215,140,.18) 50%,transparent 60%);
+  background-size:250% 100%;animation:brilho 3.5s linear infinite;pointer-events:none}
+.nivel.secreto{background:#000;border:1px solid var(--ouro);color:var(--ouro);letter-spacing:.15em}
+.cadeado{display:inline-block;border:1px dashed var(--ouro);color:var(--ouro);padding:.4rem 1rem;border-radius:999px;font-weight:800;letter-spacing:.1em;animation:pulsa 2s infinite}
+@keyframes glitch{0%,92%,100%{text-shadow:none;transform:none}93%{text-shadow:-3px 0 #c0392b,3px 0 #2e86c1;transform:translateX(2px)}95%{text-shadow:3px 0 #c0392b,-3px 0 #2e86c1;transform:translateX(-2px)}97%{text-shadow:none}}
+@keyframes pulsa{50%{opacity:.55}}
+@keyframes brilho{from{background-position:150% 0}to{background-position:-100% 0}}
+.hist-card{display:flex;flex-direction:column;align-items:flex-start}
+.hist-card p{flex:1}
+.hist-card > .btn,.hist-card > .tag{margin-top:auto}
+.hist-card.secreta{align-items:center}
