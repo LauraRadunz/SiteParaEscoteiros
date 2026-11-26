@@ -3,7 +3,7 @@ window.HISTORIAS.cabeca = {
   id: "cabeca", titulo: "Cabeça d'água no Regional", inicio: "sinais",
   nos: {
     sinais: { nome: "Céu estrelado, rio estranho",
-      texto: `Acampamento Regional, num sítio às margens de um rio, num vale perto da serra. São quase 300 escoteiros de vários grupos. A Tropa Sênior Anhangava está na equipe de serviço, e hoje à noite você faz a ronda das 21h às 23h com o Henrique. A chefe Adriana está na coordenação, com rádio.
+      texto: `Acampamento Regional, num sítio às margens de um rio, num vale perto da serra. São quase 300 escoteiros de vários grupos. A Tropa Sênior Anhangava está na equipe de serviço, e hoje à noite você faz a ronda das 21h às 23h com a Laura. A chefe Adriana está na coordenação, com rádio.
 
       O céu sobre o acampamento está limpo e cheio de estrelas. Mas lá para o lado da serra, rio acima, o horizonte pisca com relâmpagos, sem som de trovão. Na ponte de madeira que dá acesso à área baixa, você percebe que o rio, transparente à tarde, está meio turvo. Passam folhas e alguns gravetos. O barulho da água parece um pouco mais alto, mas pode ser impressão.
 
@@ -14,7 +14,7 @@ window.HISTORIAS.cabeca = {
           fb: "A chefe Adriana responde em segundos: 'Entendido. Fica aí na ponte e me passa o nível a cada dois minutos.'" },
         { t: "Fincar uma vareta na margem marcando o nível e observar dez minutos, para avisar com dados concretos.", pts: 5, ef: { tempo: -20 }, flag: "demora", vai: "decisao",
           fb: "Em dez minutos, a água sobe quatro dedos na vareta. Agora você tem dados, mas não tem mais aqueles dez minutos." },
-        { t: "Acordar as tropas da área baixa você mesmo, com o Henrique, para ganhar tempo.", pts: 4, flag: "semCoordenacao", vai: "decisao",
+        { t: "Acordar as tropas da área baixa você mesmo, com a Laura, para ganhar tempo.", pts: 4, flag: "semCoordenacao", vai: "decisao",
           fb: "Vocês batem nas barracas mais próximas. Chefes de outros grupos saem irritados, sem entender por que dois seniores estão mandando acordar todo mundo." },
         { t: "Anotar no caderno da ronda e passar para a próxima dupla. Não está chovendo aqui.", pts: 0, flag: "ignorou", vai: "onda" },
       ] },
@@ -22,7 +22,7 @@ window.HISTORIAS.cabeca = {
     decisao: { nome: "A recomendação",
       texto: s => `${s.flags.semCoordenacao ? "A chefe Adriana chega correndo, chamada pelos chefes irritados. Você explica os sinais. " : ""}A chefe Adriana chega à ponte com o chefe Júnior. A água subiu um palmo desde que você notou. O barulho agora é claramente mais forte, e um galho grande bate nos pilares da ponte.
 
-      Ela olha para você: "Você e o Henrique estão aqui desde o começo. Evacuar mais de cem crianças no escuro também tem risco: tropeço, pânico, criança que some. O que vocês recomendam?"`,
+      Ela olha para você: "Você e a Laura estão aqui desde o começo. Evacuar mais de cem crianças no escuro também tem risco: tropeço, pânico, criança que some. O que vocês recomendam?"`,
       licao: "Em cabeça d'água, a área baixa inteira deve ser evacuada de uma vez, de forma organizada: cada tropa com seus chefes, lanternas, contagem na saída e na chegada a um ponto alto definido. Sirene e correria geram pânico e crianças perdidas. Evacuar só a 'primeira fileira' subestima a velocidade com que a água sobe.",
       escolhas: [
         { t: "Evacuar toda a área baixa agora, tropa por tropa, com os chefes de cada uma levando seus jovens para o campo alto.", pts: 10, vai: "contagem",
@@ -69,23 +69,23 @@ window.HISTORIAS.cabeca = {
       ] },
 
     triagem: { nome: "O posto de primeiros socorros",
-      texto: s => `23h. No galpão do campo alto, a chefe Adriana monta um posto de primeiros socorros e coloca você, a Akemi e o Chico lá. ${s.flags.amarrou || s.flags.entraram ? "A Júlia chega com hipotermia e arranhões. " : ""}Ao mesmo tempo, aparecem:
+      texto: s => `23h. No galpão do campo alto, a chefe Adriana monta um posto de primeiros socorros e coloca você, a Bia e o Arthur lá. ${s.flags.amarrou || s.flags.entraram ? "A Júlia chega com hipotermia e arranhões. " : ""}Ao mesmo tempo, aparecem:
 
       Um escoteiro de 12 anos com crise de asma, chiando, falando só frases curtas. A bombinha dele ficou na barraca, na área alagada. Um menino com um corte na canela que sangra bastante, mas ele está calmo e conversando. E uns vinte escoteiros pequenos, molhados e tremendo, alguns chorando.`,
       licao: "Triagem: primeiro a respiração (via aérea), depois o sangramento, depois o frio. Delegue para atender tudo ao mesmo tempo: uma pessoa faz pressão no corte, outra organiza roupa seca para o grupo molhado. Na asma, a pessoa fica sentada e inclinada para a frente, com respiração calma, enquanto se chama o SAMU. Muitos protocolos aceitam usar a bombinha de salbutamol de outra pessoa numa emergência. Nunca volte a uma área alagada para buscar objetos.",
       escolhas: [
-        { t: "Você cuida da asma e pede uma bombinha pelos chefes; o Chico faz pressão no corte; a Akemi seca e agasalha o grupo.", pts: 10, vai: "ponte",
+        { t: "Você cuida da asma e pede uma bombinha pelos chefes; o Arthur faz pressão no corte; a Bia seca e agasalha o grupo.", pts: 10, vai: "ponte",
           fb: "Uma escoteira de outro grupo tem uma bombinha de salbutamol. Com ela e a respiração guiada, a crise começa a ceder. O SAMU está a caminho." },
         { t: "Os três atendem primeiro o corte, que sangra mais, e depois os outros, um de cada vez, para não fazer nada errado.", pts: 3, ef: { saude: -15 }, flag: "asmaPiorou", vai: "ponte",
           fb: "Enquanto vocês cuidam do corte, o menino com asma começa a ficar com os lábios arroxeados." },
-        { t: "O Chico vai buscar a bombinha na barraca, pelo caminho da encosta; você e a Akemi cuidam do resto.", pts: 1, flag: "chicoFoi", vai: "ponte",
-          fb: "O Chico desce no escuro. A área das barracas virou um lago com correnteza." },
+        { t: "O Arthur vai buscar a bombinha na barraca, pelo caminho da encosta; você e a Bia cuidam do resto.", pts: 1, flag: "chicoFoi", vai: "ponte",
+          fb: "O Arthur desce no escuro. A área das barracas virou um lago com correnteza." },
         { t: "Priorizar o grupo de vinte molhados: são mais pessoas em risco de hipotermia ao mesmo tempo.", pts: 4, flag: "asmaPiorou", vai: "ponte",
           fb: "Os vinte se aquecem. O menino com asma, sozinho num canto, piora." },
       ] },
 
     ponte: { nome: "A ponte da estrada",
-      texto: s => `${s.flags.chicoFoi ? "O Chico volta 40 minutos depois, sem a bombinha, encharcado até o peito, tremendo. Disse que a água o derrubou duas vezes. " : ""}Meia-noite e meia. Um pai chegou de carro pelo outro lado do rio e liga para o chefe Júnior: a ponte de concreto da estrada de acesso tem uns dois palmos de água passando por cima, mas "dá para passar devagar, meu carro é alto". Ele se oferece para levar o menino com asma${s.flags.asmaPiorou ? ", que está pior," : ""} e outros dois pequenos com muito frio para o hospital da cidade.
+      texto: s => `${s.flags.chicoFoi ? "O Arthur volta 40 minutos depois, sem a bombinha, encharcado até o peito, tremendo. Disse que a água o derrubou duas vezes. " : ""}Meia-noite e meia. Um pai chegou de carro pelo outro lado do rio e liga para o chefe Júnior: a ponte de concreto da estrada de acesso tem uns dois palmos de água passando por cima, mas "dá para passar devagar, meu carro é alto". Ele se oferece para levar o menino com asma${s.flags.asmaPiorou ? ", que está pior," : ""} e outros dois pequenos com muito frio para o hospital da cidade.
 
       O SAMU ligou: a ambulância está parada do outro lado esperando a água baixar.`,
       licao: "Nunca atravesse ponte ou estrada alagada com correnteza, a pé ou de carro. Uns 30 cm de água em movimento fazem um carro flutuar e ser arrastado. E água escondendo a pista pode esconder que a ponte já foi danificada. A espera no campo alto, com aquecimento e monitoramento, é mais segura do que a travessia.",
@@ -125,10 +125,10 @@ window.HISTORIAS.cabeca = {
     onda: { nome: "A onda",
       texto: `Um ronco grave vem do escuro, rio acima, como um caminhão. Em menos de um minuto, a água sobe meio metro de uma vez: uma parede marrom de lama, galhos e troncos. Ela invade a área baixa e entra nas barracas. Gritos por todos os lados. Lanternas balançando. Barracas sendo arrastadas.
 
-      Você está no barranco, no seco, com o Henrique e uma lanterna forte. Na sua frente, crianças saem das barracas com água pela cintura, sem saber para onde ir.`,
+      Você está no barranco, no seco, com a Laura e uma lanterna forte. Na sua frente, crianças saem das barracas com água pela cintura, sem saber para onde ir.`,
       licao: "No caos, quem está no seco é mais útil guiando do que entrando na água. Uma luz forte apontada para o caminho seguro e uma voz firme repetindo 'venham para a luz' orientam dezenas de pessoas ao mesmo tempo. Entrar na enchente para salvar uma pessoa costuma criar mais uma vítima.",
       escolhas: [
-        { t: "Ficar no barranco iluminando a subida e gritando sem parar 'venham para a luz', enquanto o Henrique chama a coordenação.", pts: 10, vai: "fim_onda",
+        { t: "Ficar no barranco iluminando a subida e gritando sem parar 'venham para a luz', enquanto a Laura chama a coordenação.", pts: 10, vai: "fim_onda",
           fb: "As crianças seguem a luz. Uma a uma, elas sobem o barranco, puxadas pela mão." },
         { t: "Descer para a água e ajudar a tirar as crianças das barracas mais próximas.", pts: 3, ef: { saude: -30 }, flag: "entrouOnda", vai: "fim_onda",
           fb: "Você consegue tirar duas crianças. Na terceira barraca, a correnteza te derruba e você só para ao bater num tronco, com a lanterna perdida." },
@@ -144,7 +144,7 @@ window.HISTORIAS.cabeca = {
     fim_medio: { fim: true, tipo: "medio", titulo: "Todos vivos, mas por pouco",
       texto: s => `O Tiago é encontrado ${s.flags.tiagoTarde ? "às 5h40, depois de horas agarrado a uma árvore, com hipotermia moderada. Mais meia hora e talvez não tivesse resistido" : "de madrugada, agarrado a uma árvore rio abaixo, com hipotermia"}.
 
-      ${s.flags.asmaPiorou ? "O menino com asma precisou ficar internado. " : ""}${s.flags.chicoFoi ? "O Chico passou o dia seguinte com febre e um corte fundo na perna. " : ""}${s.flags.chefePonte ? "O chefe Andrei vai ficar com o braço imobilizado por semanas. " : ""}${s.flags.panico || s.flags.parcial ? "Na correria da evacuação, três crianças se machucaram e uma passou uma hora perdida no mato. " : ""}Ninguém morreu. Mas na reunião de avaliação, cada atraso e cada improviso daquela noite é discutido em detalhes.` },
+      ${s.flags.asmaPiorou ? "O menino com asma precisou ficar internado. " : ""}${s.flags.chicoFoi ? "O Arthur passou o dia seguinte com febre e um corte fundo na perna. " : ""}${s.flags.chefePonte ? "O chefe Andrei vai ficar com o braço imobilizado por semanas. " : ""}${s.flags.panico || s.flags.parcial ? "Na correria da evacuação, três crianças se machucaram e uma passou uma hora perdida no mato. " : ""}Ninguém morreu. Mas na reunião de avaliação, cada atraso e cada improviso daquela noite é discutido em detalhes.` },
     fim_ruim: { fim: true, tipo: "ruim", titulo: "Uma noite de erros em cadeia",
       texto: s => `O dia amanhece com seis jovens no hospital: hipotermia, cortes, um braço quebrado na correria. ${s.flags.amarrou ? "A Júlia engoliu muita água quando a corda a puxou para baixo e passou a noite em observação. " : ""}${s.flags.tiagoTarde ? "O Tiago foi encontrado só ao amanhecer, com hipotermia grave, e foi levado de helicóptero. " : ""}
 
