@@ -4,7 +4,7 @@ window.HISTORIAS.itupava = {
   nos: {
     /* ================= TRONCO PRINCIPAL ================= */
     partida: { nome: "A partida",
-      texto: `Sábado, 6h50, portal do Caminho do Itupava, em Quatro Barras. Você é o monitor da Patrulha Gralha-Azul: Bia (16), Davi (15), Marina (16) e Léo (13), que acabou de subir da tropa escoteira. O plano é a travessia completa até Porto de Cima, uns 20 km de calçamento histórico de pedra descendo a Serra do Mar. O chefe Ricardo vai buscar vocês de carro às 16h.
+      texto: `Sábado, 6h50, portal do Caminho do Itupava, em Quatro Barras. Você é o monitor da Patrulha Gralha-Azul: Tainá (17), Davi (16), Clara (16) e Léo (15), que acabou de subir da tropa escoteira. O plano é a travessia completa até Porto de Cima, uns 20 km de calçamento histórico de pedra descendo a Serra do Mar. O chefe Ricardo vai buscar vocês de carro às 16h.
 
       A previsão dava 60% de chance de chuva depois das 14h. Olhando para cima, você nota um véu branco e fino cobrindo o céu, e o Sol tem um anel claro em volta. A patrulha está empolgada e o Léo não para de falar que essa é a primeira travessia dele.`,
       licao: "Halo no Sol (cirrostratos) somado a previsão de chuva pede um plano com 'ponto de não retorno': definir antes da saída onde e a que horas o grupo decide se continua ou volta.",
@@ -16,13 +16,13 @@ window.HISTORIAS.itupava = {
         { t: "Esperar duas horas no portal para ver se o tempo firma antes de decidir.", pts: 3, ef: { tempo: -30, moral: -10 }, flag: "atrasado", vai: "agua",
           fb: "Às 9h o céu está igual, um pouco mais cinza. Vocês saem com duas horas a menos de luz e a patrulha já entediada." },
         { t: "Trocar o plano: fazer só um bate-volta até o Santuário do Cadeado e voltar antes da chuva.", pts: 7, vai: "curto",
-          fb: "O Léo fica decepcionado, mas a Bia acha prudente." },
+          fb: "O Léo fica decepcionado, mas a Tainá acha prudente." },
       ] },
 
     agua: { nome: "A água do Léo",
       texto: `Uma hora de trilha. A mata de araucária vai dando lugar à Mata Atlântica, mais úmida e fechada. Numa parada, você percebe que o Léo trouxe só uma garrafinha de 500 ml, e já está pela metade. O resto da patrulha tem 1,5 litro cada.
 
-      Logo à frente, um riacho de água cristalina cruza a trilha, escorrendo entre pedras cobertas de musgo. A Marina tem um frasco de hipoclorito na mochila de primeiros socorros.`,
+      Logo à frente, um riacho de água cristalina cruza a trilha, escorrendo entre pedras cobertas de musgo. A Clara tem um frasco de hipoclorito na mochila de primeiros socorros.`,
       licao: "Água de riacho, por mais cristalina que pareça, pode ter giárdia e bactérias (há casas, animais e trilheiros rio acima). Trate sempre: hipoclorito (2 gotas por litro, esperar 30 min), pastilhas ou fervura.",
       escolhas: [
         { t: "Encher as garrafas de todos no riacho e tratar com hipoclorito, esperando o tempo certo antes de beber.", pts: 10, ef: { tempo: -5 }, vai: "tombo",
@@ -63,28 +63,28 @@ window.HISTORIAS.itupava = {
           fb: "Vocês seguem. Meia hora depois, o sinal some de vez." },
         { t: "Montar um abrigo com o toldo da patrulha nas ruínas e esperar a chuva passar.", pts: 4, vai: "espera",
           fb: "Vocês esticam o toldo entre duas paredes de pedra. O céu fica preto." },
-        { t: "Dividir o grupo: Bia e Marina, as mais rápidas, descem na frente para buscar ajuda. Você e o Léo ficam com o Davi.", pts: 3, vai: "divide",
+        { t: "Dividir o grupo: Tainá e Clara, as mais rápidas, descem na frente para buscar ajuda. Você e o Léo ficam com o Davi.", pts: 3, vai: "divide",
           fb: "As duas partem correndo pelo calçamento. Em dois minutos você já não as vê." },
       ] },
 
     tempestade: { nome: "Raios na serra",
       texto: `O céu desaba. A chuva é tão forte que o calçamento vira um riacho. Os trovões agora vêm junto com os clarões: um, dois... o estrondo. Menos de um quilômetro.
 
-      Vocês estão num trecho de mata fechada, numa encosta. À frente, a trilha passa por uma clareira com uma figueira enorme e isolada. Atrás, uma ponte de ferro sobre o rio. A Marina grita que dá para correr até a figueira e ficar seco debaixo dela.`,
+      Vocês estão num trecho de mata fechada, numa encosta. À frente, a trilha passa por uma clareira com uma figueira enorme e isolada. Atrás, uma ponte de ferro sobre o rio. A Clara grita que dá para correr até a figueira e ficar seco debaixo dela.`,
       licao: "Com raios próximos (menos de 30 segundos entre clarão e trovão): longe de árvores isoladas, de água e de metal. Fiquem na mata fechada, numa parte mais baixa, AFASTADOS uns dos outros (uns 5 m), agachados sobre a mochila ou o isolante, com os pés juntos.",
       escolhas: [
         { t: "Ficar na mata fechada, longe da figueira e da ponte, espalhar o grupo uns 5 metros e agachar sobre as mochilas até os trovões se afastarem.", pts: 10, ef: { tempo: -10, moral: -5 }, vai: "rio",
-          fb: "Quarenta minutos agachados, encharcados, com raios caindo na serra. Um deles atinge a figueira, que solta faíscas. A Marina fica em silêncio." },
+          fb: "Quarenta minutos agachados, encharcados, com raios caindo na serra. Um deles atinge a figueira, que solta faíscas. A Clara fica em silêncio." },
         { t: "Abrigar-se todos juntos e abraçados para manter o calor, debaixo do toldo, na mata.", pts: 5, ef: { tempo: -10 }, vai: "rio",
           fb: "Vocês ficam juntos sob o toldo. Um raio cai a uns 100 metros. Se tivesse sido mais perto, a corrente poderia ter atingido todos ao mesmo tempo." },
         { t: "Continuar andando rápido. Quanto antes saírem da serra, melhor.", pts: 3, ef: { saude: -15 }, flag: "piora", vai: "rio",
           fb: "Andar rápido em pedra molhada com um ferido é uma péssima combinação. O Davi cai mais duas vezes." },
         { t: "Correr para debaixo da figueira, que é grande e protege da chuva.", pts: 0, ef: { saude: -40, moral: -30 }, flag: "raio", vai: "rio",
-          fb: "Um clarão branco e um estrondo que você sente no peito. O raio atinge a figueira. A descarga lateral derruba a Marina, que fica desacordada por alguns segundos e acorda com queimaduras no braço e sem ouvir direito." },
+          fb: "Um clarão branco e um estrondo que você sente no peito. O raio atinge a figueira. A descarga lateral derruba a Clara, que fica desacordada por alguns segundos e acorda com queimaduras no braço e sem ouvir direito." },
       ] },
 
     rio: { nome: "O rio subiu",
-      texto: s => `A chuva diminui para uma garoa. ${s.flags.raio ? "A Marina está consciente, mas confusa e com o braço queimado. Você cobriu a queimadura com gaze limpa. " : ""}Vocês chegam a um ponto onde a trilha cruza um afluente do rio Ipiranga. De manhã, segundo outros trilheiros, ele dava para atravessar pulando pedras.
+      texto: s => `A chuva diminui para uma garoa. ${s.flags.raio ? "A Clara está consciente, mas confusa e com o braço queimado. Você cobriu a queimadura com gaze limpa. " : ""}Vocês chegam a um ponto onde a trilha cruza um afluente do rio Ipiranga. De manhã, segundo outros trilheiros, ele dava para atravessar pulando pedras.
 
       Agora a água está marrom, carregando galhos e folhas, e cobre as pedras até a altura do joelho. Dá para ouvir as pedras rolando no fundo. Faltam uns 4 km até Porto de Cima. São ${s.tempo > 60 ? "15h" : "16h30"}${s.flags.avisou ? ", e o chefe Ricardo sabe onde vocês estão" : ", e ninguém sabe exatamente onde vocês estão"}.`,
       licao: "Água barrenta, subindo e carregando galhos é sinal de cabeça d'água. A água na altura do joelho já derruba um adulto. Nunca atravesse: suba para um terreno alto e espere. Em rios de serra, o nível costuma baixar em algumas horas depois que a chuva para.",
@@ -140,7 +140,7 @@ window.HISTORIAS.itupava = {
       licao: "Mudar o plano no meio do caminho por pressão do grupo ou de estranhos é uma das maiores causas de acidentes em montanha. Vocês não conhecem o ritmo nem a experiência daquele grupo, e o chefe não sabe do novo plano.",
       escolhas: [
         { t: "Agradecer e manter o plano: voltar para Quatro Barras e fazer uma atividade de orientação no caminho.", pts: 10, vai: "curto_volta",
-          fb: "Os meninos resmungam, mas a Bia organiza uma corrida de orientação com a bússola na volta." },
+          fb: "Os meninos resmungam, mas a Tainá organiza uma corrida de orientação com a bússola na volta." },
         { t: "Ligar para o chefe Ricardo, explicar e perguntar se ele autoriza descer com o grupo.", pts: 7, vai: "curto_volta",
           fb: "O chefe responde: 'Não. Vocês não conhecem essas pessoas e a previsão piorou. Voltem.' Pelo menos você perguntou." },
         { t: "Descer com o grupo dos trilheiros: com adultos experientes junto é mais seguro.", pts: 2, flag: "semLimite", vai: "tombo",
@@ -177,14 +177,14 @@ window.HISTORIAS.itupava = {
       escolhas: [
         { t: "Ligar para o 193 e para o chefe, passar as coordenadas do celular, aquecer o Davi e esperar o resgate.", pts: 10, vai: "fim_volta" },
         { t: "Improvisar uma maca com bastões e anoraques e carregar o Davi os 3 km.", pts: 5, ef: { saude: -15, moral: -10 }, vai: "fim_volta",
-          fb: "Vocês carregam por uma hora e avançam menos de um quilômetro. A Bia torce o pulso. No fim, você liga para o 193 do mesmo jeito." },
+          fb: "Vocês carregam por uma hora e avançam menos de um quilômetro. A Tainá torce o pulso. No fim, você liga para o 193 do mesmo jeito." },
       ] },
 
     /* ================= RAMO: ESPERAR NAS RUÍNAS ================= */
     espera: { nome: "Esperando nas ruínas",
       texto: s => `A tempestade cai com tudo. O toldo aguenta. Mas às 15h ainda chove forte, e às 16h também. ${s.flags.avisou ? "" : "O celular está sem sinal."} A luz já está diminuindo dentro da mata, e vocês só andaram metade do caminho.
 
-      A Bia sugere passar a noite ali mesmo: as paredes protegem do vento e vocês têm o toldo. O Léo está tremendo de frio com a roupa molhada.`,
+      A Tainá sugere passar a noite ali mesmo: as paredes protegem do vento e vocês têm o toldo. O Léo está tremendo de frio com a roupa molhada.`,
       licao: "Esperar uma chuva passar só funciona se você sabe quanto tempo ela vai durar. Se for pernoitar, faça isso de propósito: roupa seca, isolamento do chão e alguém sabendo onde vocês estão. Prioridade número 1: trocar a roupa molhada de quem está com frio.",
       escolhas: [
         { t: "Aceitar o pernoite: trocar a roupa molhada do Léo por roupa seca de todos, isolar o chão com mochilas e folhas e fazer revezamento de vigília.", pts: 10, ef: { moral: -10 }, vai: "fim_resgate",
@@ -197,7 +197,7 @@ window.HISTORIAS.itupava = {
     divide: { nome: "O grupo dividido",
       texto: `Uma hora depois, a tempestade cai. Você, o Davi e o Léo se abrigam na mata. Quando a chuva passa, vocês seguem devagar.
 
-      Às 16h, vocês chegam a uma bifurcação e encontram uma pegada de bota indo pela trilha errada, a que sai do calçamento e entra numa trilha de caçador. Não dá para saber se é da Bia e da Marina.`,
+      Às 16h, vocês chegam a uma bifurcação e encontram uma pegada de bota indo pela trilha errada, a que sai do calçamento e entra numa trilha de caçador. Não dá para saber se é da Tainá e da Clara.`,
       licao: "Dividir o grupo multiplica os problemas: agora há duas equipes perdidas. Se dividir for inevitável, nunca mande menos de duas pessoas, combine pontos de encontro e horários e deixe alguém avisado. Ao encontrar indícios, não crie uma terceira equipe perdida: marque o ponto e avise o resgate.",
       escolhas: [
         { t: "Não entrar na trilha. Marcar a bifurcação com um sinal de pista (pedras ou galhos) e seguir pelo calçamento para pedir ajuda em Porto de Cima.", pts: 10, vai: "fim_divide" },
@@ -213,11 +213,11 @@ window.HISTORIAS.itupava = {
 
       O Davi vai ao pronto-socorro: entorse grau 2, nada quebrado, e o médico elogia a imobilização. Na reunião da tropa, o Léo conta a história como se tivesse sido a maior aventura da vida dele. E foi.` },
     fim_medio: { fim: true, tipo: "medio", titulo: "Chegaram, mas por pouco",
-      texto: s => `Vocês chegam a Porto de Cima já de noite, esgotados${s.flags.raio ? ". A Marina vai direto para o hospital com queimaduras e perda parcial da audição, que leva semanas para voltar" : ""}${s.flags.piora || s.flags.semBota ? ". O tornozelo do Davi, forçado demais, rompeu um ligamento: três meses sem acampar" : ""}${s.flags.diarreia ? ". No dia seguinte, o Léo começa a ter diarreia forte: giárdia, diz o exame" : ""}.
+      texto: s => `Vocês chegam a Porto de Cima já de noite, esgotados${s.flags.raio ? ". A Clara vai direto para o hospital com queimaduras e perda parcial da audição, que leva semanas para voltar" : ""}${s.flags.piora || s.flags.semBota ? ". O tornozelo do Davi, forçado demais, rompeu um ligamento: três meses sem acampar" : ""}${s.flags.diarreia ? ". No dia seguinte, o Léo começa a ter diarreia forte: giárdia, diz o exame" : ""}.
 
       Todos estão vivos e voltam para casa. Mas na reunião de pais, as perguntas são difíceis de responder.` },
     fim_resgate: { fim: true, tipo: "ruim", titulo: "Resgate dos bombeiros",
-      texto: s => `${s.flags.pernoite || s.flags.avisou ? "Como o chefe Ricardo sabia onde vocês estavam, uma" : "Uma"} equipe do Corpo de Bombeiros encontra a patrulha${s.flags.pernoite ? " ao amanhecer" : " depois de horas de busca, encolhida e encharcada"}. ${s.flags.correnteHumana || s.flags.piora || s.flags.semBota ? "Na tentativa de atravessar o rio, o Davi perdeu o apoio e foi arrastado por uns 20 metros até a Bia agarrar a mochila dele. Ele sai com cortes, o tornozelo pior e muito frio." : ""}
+      texto: s => `${s.flags.pernoite || s.flags.avisou ? "Como o chefe Ricardo sabia onde vocês estavam, uma" : "Uma"} equipe do Corpo de Bombeiros encontra a patrulha${s.flags.pernoite ? " ao amanhecer" : " depois de horas de busca, encolhida e encharcada"}. ${s.flags.correnteHumana || s.flags.piora || s.flags.semBota ? "Na tentativa de atravessar o rio, o Davi perdeu o apoio e foi arrastado por uns 20 metros até a Tainá agarrar a mochila dele. Ele sai com cortes, o tornozelo pior e muito frio." : ""}
 
       Ninguém morreu. Mas a travessia virou notícia no jornal local, e a pergunta do comandante dos bombeiros fica na sua cabeça: "Em que momento vocês acharam que era uma boa ideia continuar?"` },
     fim_resgate_tardio: { fim: true, tipo: "ruim", titulo: "Ninguém sabia onde vocês estavam",
@@ -243,7 +243,7 @@ window.HISTORIAS.itupava = {
 
       Voltar parecia o mais seguro, mas era o caminho mais longo e todo de subida. Decidir voltar é sábio, mas o momento certo era lá no começo, no ponto de decisão.` },
     fim_divide: { fim: true, tipo: "ruim", titulo: "Duas patrulhas perdidas",
-      texto: `A Bia e a Marina tinham pegado a trilha de caçador por engano e só foram encontradas pelos bombeiros às 22h, molhadas e assustadas, mas bem. A operação de resgate teve que procurar dois grupos ao mesmo tempo.
+      texto: `A Tainá e a Clara tinham pegado a trilha de caçador por engano e só foram encontradas pelos bombeiros às 22h, molhadas e assustadas, mas bem. A operação de resgate teve que procurar dois grupos ao mesmo tempo.
 
       "Nunca separe o grupo" não é uma regra boba. É exatamente para evitar noites como essa.` },
   },

@@ -3,7 +3,7 @@
   const { paginas, app, esc } = window.Rumo;
   const LISTA = [
     { id: "itupava", nivel: "medio", rotulo: "Médio", emoji: "⛰️", titulo: "Caminho do Itupava", resumo: "Uma travessia pela Serra do Mar com previsão de chuva, um tornozelo torcido e um rio que não para de subir." },
-    { id: null, nivel: "facil", rotulo: "Fácil", emoji: "🏕️", titulo: "Primeiro acampamento como monitor", resumo: "Em breve." },
+    { id: "anhangava", nivel: "facil", rotulo: "Fácil", emoji: "🏕️", titulo: "Acampamento no Anhangava", resumo: "A Tropa Sênior Anhangava acampa na base do morro e você é o monitor de serviço. Barracas, fogo, escalada e um jogo noturno que não sai como planejado." },
     { id: null, nivel: "dificil", rotulo: "Difícil", emoji: "🏔️", titulo: "Neblina no Pico Paraná", resumo: "Em breve." },
     { id: null, nivel: "extremo", rotulo: "Meu Deus", emoji: "🌊", titulo: "Cabeça d'água no Regional", resumo: "Em breve." },
   ];
