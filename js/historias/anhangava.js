@@ -19,7 +19,7 @@ window.HISTORIAS.anhangava = {
       ] },
 
     fogo: { nome: "O fogo da janta",
-      texto: `Hora de fazer a janta. O Chico, que tem a Lis de Ouro e o Cruzeiro do Sul, já está empolgado juntando gravetos para acender um fogo. O mato em volta está seco: não chove há duas semanas e venta um pouco.
+      texto: `Hora de fazer a janta. O Chico já está empolgado juntando gravetos para acender um fogo. O mato em volta está seco: não chove há duas semanas e venta um pouco.
 
       O regulamento do camping, num papel plastificado na entrada, diz que fogueira só é permitida nos fogões de tijolo marcados. Tem um desses fogões a uns 100 metros. As patrulhas também trouxeram um fogareiro a gás.`,
       licao: "Respeite as regras do lugar e o tempo: mato seco e vento são a receita de um incêndio. O fogareiro é o mais seguro e o de menor impacto. Fogo, só em local autorizado, com área limpa em volta e água por perto.",
