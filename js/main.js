@@ -28,6 +28,7 @@ async function buscarFoto(lista) {
   return null;
 }
 function fotoHTML(item, extra = "") {
+  if (item.img) return `<div class="foto ${extra}"><img class="ok" src="${item.img}" alt="${esc(item.nome)}"></div>`;
   return `<div class="foto ${extra}" data-wiki="${esc(item.wiki.join("|"))}"><div class="ph">${item.ic || "☁️"}</div></div>`;
 }
 function carregarFotos(raiz = document) {
