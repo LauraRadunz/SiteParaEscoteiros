@@ -226,3 +226,4 @@ main{position:relative;z-index:2;max-width:1120px;margin:0 auto;padding:0 clamp(
 .hist-card p{flex:1}
 .hist-card > .btn,.hist-card > .tag{margin-top:auto}
 .hist-card.secreta{align-items:center}
+.foto{position:relative;overflow:hidden}
