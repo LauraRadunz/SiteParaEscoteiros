@@ -227,3 +227,21 @@ main{position:relative;z-index:2;max-width:1120px;margin:0 auto;padding:0 clamp(
 .hist-card > .btn,.hist-card > .tag{margin-top:auto}
 .hist-card.secreta{align-items:center}
 .foto{position:relative;overflow:hidden}
+/* nós */
+a.no-card{text-decoration:none;color:inherit;display:block}
+.no-det{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:2rem;align-items:start;margin-top:1rem}
+@media (max-width:760px){.no-det{grid-template-columns:1fr}}
+.no-foto{aspect-ratio:4/3;border-radius:var(--raio);box-shadow:var(--sombra);background:#fff}
+.no-foto img{object-fit:contain;background:#fff}
+.lema{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.3rem;text-align:center;color:var(--oliva-esc)}
+.passos{background:var(--papel);border-radius:var(--raio);box-shadow:var(--sombra);padding:1.2rem 1.3rem;margin:1rem 0;border-left:5px solid var(--oliva)}
+.passo-cab{display:flex;align-items:center;gap:1rem}
+.passo-num{font-weight:800;color:var(--oliva-esc);white-space:nowrap}
+.passo-barra{flex:1;height:8px;border-radius:4px;background:rgba(85,107,47,.15);overflow:hidden}
+.passo-barra i{display:block;height:100%;background:var(--oliva);transition:width .5s}
+.passo-txt{font-size:1.08rem;min-height:5.5em;margin:.9rem 0}
+.passo-txt.entra{animation:sobe .45s}
+.passo-nav{display:flex;justify-content:space-between;gap:.5rem}
+.passo-nav button:disabled{opacity:.4;cursor:default;transform:none}
+.no-info{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin-top:2rem}
+.no-info ul{margin:.4rem 0 0;padding-left:1.1rem}

@@ -250,11 +250,52 @@ paginas.nuvens = () => {
   quiz($("#quizNv"), NUVENS, n => n.pt);
 };
 
-/* ---------- nós (etapa 2) ---------- */
-paginas.nos = () => {
-  app.innerHTML = `<div class="em-breve"><div style="font-size:4rem">🪢</div><h2>Nós — em construção</h2>
-  <p>Na próxima etapa esta aba vai ter tutoriais animados passo a passo: nó direito, lais de guia, volta do fiel, escota, nó de oito, prússico e mais.</p>
-  <a class="btn" href="#historias">Enquanto isso, encare uma história</a></div>`;
+/* ---------- nós ---------- */
+paginas.nos = id => {
+  const n = NOS.find(x => x.id === id);
+  if (!n) {
+    app.innerHTML = `<div class="secao-topo"><h2>Nós</h2><p>Escolha um nó para ver o passo a passo. Pegue um pedaço de corda e faça junto!</p></div>
+      <div class="grade">${NOS.map(n => `<a class="cartao revela no-card" href="#nos/${n.id}">${fotoHTML(n)}<div class="corpo"><h3>${n.nome}</h3>
+        <div class="cientifico">${n.en}</div><div class="tags"><span class="tag">${n.cat}</span><span class="tag come">${"★".repeat(n.nivel)}${"☆".repeat(3 - n.nivel)}</span></div></div></a>`).join("")}</div>`;
+    carregarFotos(app); return;
+  }
+  let p = 0;
+  app.innerHTML = `<p style="margin-top:1.5rem"><a href="#nos" class="btn sec">← Todos os nós</a></p>
+  <div class="no-det">
+    <div>${fotoHTML(n, "no-foto")}<p class="lema">“${n.lema}”</p></div>
+    <div>
+      <span class="tag">${n.cat}</span> <span class="tag come">Dificuldade ${"★".repeat(n.nivel)}${"☆".repeat(3 - n.nivel)}</span>
+      <h2 style="margin-top:.5rem">${n.nome}</h2><p>${n.resumo}</p>
+      <div class="passos">
+        <div class="passo-cab"><span class="passo-num"></span><div class="passo-barra"><i></i></div></div>
+        <p class="passo-txt"></p>
+        <div class="passo-nav"><button class="btn sec" data-d="-1">← Anterior</button><button class="btn" data-d="1">Próximo →</button></div>
+      </div>
+      <a class="btn sec video" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(n.video)}">▶ Ver em vídeo</a>
+    </div>
+  </div>
+  <div class="no-info">
+    <div class="ditado revela"><b>Para que serve</b><ul>${n.usos.map(u => `<li>${u}</li>`).join("")}</ul></div>
+    <div class="ditado revela"><b>Erros comuns</b><ul>${n.erros.map(u => `<li>${u}</li>`).join("")}</ul></div>
+  </div>
+  ${n.alerta ? `<div class="alerta revela">⚠️ ${n.alerta}</div>` : ""}`;
+  const mostrar = () => {
+    const t = n.passos.length;
+    $(".passo-num").textContent = p < t ? `Passo ${p + 1} de ${t}` : "Pronto!";
+    $(".passo-barra i").style.width = Math.min(100, (p + 1) / t * 100) + "%";
+    const txt = $(".passo-txt");
+    txt.classList.remove("entra"); txt.offsetWidth; txt.classList.add("entra");
+    txt.innerHTML = p < t ? n.passos[p] : `✅ Nó feito! Puxe com força e confira com a foto. Depois desfaça e tente de novo, agora sem olhar os passos.`;
+    $('[data-d="-1"]').disabled = p === 0;
+    $('[data-d="1"]').textContent = p < t - 1 ? "Próximo →" : p === t - 1 ? "Concluir ✓" : "Recomeçar ↺";
+  };
+  app.querySelector(".passo-nav").onclick = e => {
+    const b = e.target.closest("button"); if (!b) return;
+    const d = +b.dataset.d;
+    if (d > 0 && p === n.passos.length) p = 0; else p = Math.max(0, p + d);
+    mostrar();
+  };
+  mostrar(); carregarFotos(app);
 };
 
 /* ---------- roteador ---------- */
