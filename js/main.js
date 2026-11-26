@@ -5,8 +5,8 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;",
 
 /* ---------- fotos da Wikipédia (2 por item, alternando) ---------- */
 const cacheFotos = {};
-function lerCache(k) { try { return JSON.parse(localStorage.getItem("foto4:" + k)); } catch { return null; } }
-function salvarCache(k, v) { try { localStorage.setItem("foto4:" + k, JSON.stringify(v)); } catch {} }
+function lerCache(k) { try { return JSON.parse(localStorage.getItem("foto5:" + k)); } catch { return null; } }
+function salvarCache(k, v) { try { localStorage.setItem("foto5:" + k, JSON.stringify(v)); } catch {} }
 const RUIM = /\.svg|map[_ .-]|mapa|distrib|range_|locator|logo|icon|diagram|\.gif/i;
 async function buscarFotos(lista) {
   const chave = lista.join("|");
@@ -26,11 +26,14 @@ async function buscarFotos(lista) {
     try {
       const r = await fetch(`https://${lang}.wikipedia.org/api/rest_v1/page/summary/${t}`);
       if (r.ok) add((await r.json()).thumbnail?.source);
-      const m = await fetch(`https://${lang}.wikipedia.org/api/rest_v1/page/media-list/${t}`);
-      if (m.ok) for (const it of (await m.json()).items || []) {
-        if (it.type !== "image" || !it.srcset?.length) continue;
-        let s = it.srcset[0].src; if (s.startsWith("//")) s = "https:" + s;
-        add(s);
+      if (fotos.length >= 2) continue;
+      const m = await fetch(`https://${lang}.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&titles=${t}&generator=images&gimlimit=30&prop=imageinfo&iiprop=url|mime&iiurlwidth=500`);
+      if (m.ok) {
+        const pags = Object.values((await m.json()).query?.pages || {});
+        for (const pg of pags) {
+          const ii = pg.imageinfo?.[0];
+          if (ii && /jpeg|png/.test(ii.mime)) add(ii.thumburl || ii.url);
+        }
       }
     } catch {}
   }
