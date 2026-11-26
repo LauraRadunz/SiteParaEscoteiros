@@ -3,45 +3,75 @@ const $ = (s, el = document) => el.querySelector(s);
 const app = $("#app");
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
-/* ---------- fotos da Wikipédia (carregadas no navegador) ---------- */
+/* ---------- fotos da Wikipédia (2 por item, alternando) ---------- */
 const cacheFotos = {};
-function lerCache(k) { try { return JSON.parse(localStorage.getItem("foto3:" + k)); } catch { return null; } }
-function salvarCache(k, v) { try { localStorage.setItem("foto3:" + k, JSON.stringify(v)); } catch {} }
-async function buscarFoto(lista) {
+function lerCache(k) { try { return JSON.parse(localStorage.getItem("foto4:" + k)); } catch { return null; } }
+function salvarCache(k, v) { try { localStorage.setItem("foto4:" + k, JSON.stringify(v)); } catch {} }
+const RUIM = /\.svg|map[_ .-]|mapa|distrib|range_|locator|logo|icon|diagram|\.gif/i;
+async function buscarFotos(lista) {
   const chave = lista.join("|");
   if (cacheFotos[chave]) return cacheFotos[chave];
   const c = lerCache(chave); if (c) return (cacheFotos[chave] = c);
+  const fotos = [], vistos = new Set();
+  const add = src => {
+    if (!src || fotos.length >= 2) return;
+    const k = decodeURIComponent(src.split("/").pop()).replace(/^\d+px-/, "");
+    if (vistos.has(k) || RUIM.test(k)) return;
+    vistos.add(k); fotos.push(src);
+  };
   for (const item of lista) {
+    if (fotos.length >= 2) break;
     const [lang, titulo] = item.split(":");
+    const t = encodeURIComponent(titulo.replace(/ /g, "_"));
     try {
-      const r = await fetch(`https://${lang}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(titulo.replace(/ /g, "_"))}`);
-      if (!r.ok) continue;
-      const j = await r.json();
-      const src = j.thumbnail?.source || j.originalimage?.source;
-      if (src) {
-        const res = { src, orig: j.originalimage?.source, link: j.content_urls?.desktop?.page };
-        salvarCache(chave, res);
-        return (cacheFotos[chave] = res);
+      const r = await fetch(`https://${lang}.wikipedia.org/api/rest_v1/page/summary/${t}`);
+      if (r.ok) add((await r.json()).thumbnail?.source);
+      const m = await fetch(`https://${lang}.wikipedia.org/api/rest_v1/page/media-list/${t}`);
+      if (m.ok) for (const it of (await m.json()).items || []) {
+        if (it.type !== "image" || !it.srcset?.length) continue;
+        let s = it.srcset[0].src; if (s.startsWith("//")) s = "https:" + s;
+        add(s);
       }
     } catch {}
   }
-  return null;
+  if (fotos.length) salvarCache(chave, fotos);
+  return (cacheFotos[chave] = fotos);
 }
 function fotoHTML(item, extra = "") {
-  if (item.img) return `<div class="foto ${extra}"><img class="ok" src="${item.img}" alt="${esc(item.nome)}"></div>`;
-  return `<div class="foto ${extra}" data-wiki="${esc(item.wiki.join("|"))}"><div class="ph">${item.ic || "☁️"}</div></div>`;
+  return `<div class="foto ${extra}" data-wiki="${esc(item.wiki.join("|"))}">${item.img ? `<img class="ativa" src="${item.img}" alt="">` : `<div class="ph">${item.ic || "☁️"}</div>`}</div>`;
+}
+function girar(el) {
+  if (el.dataset.gira) return; el.dataset.gira = 1;
+  el.insertAdjacentHTML("beforeend", `<span class="pontos"><i class="on"></i><i></i></span>`);
+  let i = 0;
+  setTimeout(() => {
+    const id = setInterval(() => {
+      if (!el.isConnected) return clearInterval(id);
+      const imgs = el.querySelectorAll("img"); if (imgs.length < 2) return;
+      i = (i + 1) % imgs.length;
+      imgs.forEach((im, n) => im.classList.toggle("ativa", n === i));
+      el.querySelectorAll(".pontos i").forEach((p, n) => p.classList.toggle("on", n === i));
+    }, 4500);
+  }, Math.random() * 3000);
 }
 function carregarFotos(raiz = document) {
   raiz.querySelectorAll(".foto[data-wiki]:not([data-ok])").forEach(async el => {
     el.dataset.ok = 1;
-    const f = await buscarFoto(el.dataset.wiki.split("|"));
-    if (!f) return;
-    const img = new Image();
-    img.alt = ""; img.referrerPolicy = "no-referrer";
-    img.onload = () => { img.classList.add("ok"); el.querySelector(".ph")?.remove(); el.insertAdjacentHTML("beforeend", `<span class="credito">Wikimedia</span>`); };
-    img.onerror = () => { if (f.orig && img.src !== f.orig) img.src = f.orig; else img.remove(); };
-    img.src = f.src;
-    el.prepend(img);
+    const fotos = await buscarFotos(el.dataset.wiki.split("|"));
+    for (const src of fotos) {
+      if (el.querySelectorAll("img").length >= 2) break;
+      const img = new Image();
+      img.alt = ""; img.referrerPolicy = "no-referrer";
+      img.onload = () => {
+        el.querySelector(".ph")?.remove();
+        if (!el.querySelector("img.ativa")) img.classList.add("ativa");
+        if (!el.querySelector(".credito")) el.insertAdjacentHTML("beforeend", `<span class="credito">Wikimedia</span>`);
+        if (el.querySelectorAll("img").length >= 2) girar(el);
+      };
+      img.onerror = () => img.remove();
+      img.src = src;
+      el.append(img);
+    }
   });
 }
 
