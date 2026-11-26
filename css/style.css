@@ -203,3 +203,5 @@ main{position:relative;z-index:2;max-width:1120px;margin:0 auto;padding:0 clamp(
 .rodape p{margin:.2rem}.pequeno{font-size:.8rem;opacity:.8}
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.autoria{font-family:"Cormorant Garamond",serif;font-size:1.2rem}
+.autoria b{color:var(--ouro)}
