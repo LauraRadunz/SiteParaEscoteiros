@@ -42,7 +42,7 @@ async function buscarFotos(lista) {
 }
 function fotoHTML(item, extra = "") {
   const fixas = [item.img, ...(item.fotos || [])].filter(Boolean).slice(0, 2);
-  if (fixas.length) return `<div class="foto ${extra}" data-fixas>${fixas.map((f, i) => `<img class="${i ? "" : "ativa"}" src="${f}" alt="" referrerpolicy="no-referrer">`).join("")}<span class="credito">${item.fotos ? "Wikimedia Commons" : "foto"}</span></div>`;
+  if (fixas.length) return `<div class="foto ${extra}" data-fixas>${fixas.map((f, i) => `<img class="${i ? "" : "ativa"}" src="${f}" alt="" referrerpolicy="no-referrer" onerror="const f=this.parentNode;this.remove();const r=f.querySelector('img');if(r)r.classList.add('ativa')">`).join("")}<span class="credito">${item.fotos ? "Wikimedia Commons" : "foto"}</span></div>`;
   return `<div class="foto ${extra}" data-wiki="${esc(item.wiki.join("|"))}">${item.img ? `<img class="ativa" src="${item.img}" alt="">` : `<div class="ph">${item.ic || "☁️"}</div>`}</div>`;
 }
 function girar(el) {
