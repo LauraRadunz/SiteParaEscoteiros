@@ -41,6 +41,8 @@ async function buscarFotos(lista) {
   return (cacheFotos[chave] = fotos);
 }
 function fotoHTML(item, extra = "") {
+  const fixas = [item.img, ...(item.fotos || [])].filter(Boolean).slice(0, 2);
+  if (fixas.length) return `<div class="foto ${extra}" data-fixas>${fixas.map((f, i) => `<img class="${i ? "" : "ativa"}" src="${f}" alt="" referrerpolicy="no-referrer">`).join("")}<span class="credito">${item.fotos ? "Wikimedia Commons" : "foto"}</span></div>`;
   return `<div class="foto ${extra}" data-wiki="${esc(item.wiki.join("|"))}">${item.img ? `<img class="ativa" src="${item.img}" alt="">` : `<div class="ph">${item.ic || "☁️"}</div>`}</div>`;
 }
 function girar(el) {
@@ -58,6 +60,7 @@ function girar(el) {
   }, Math.random() * 3000);
 }
 function carregarFotos(raiz = document) {
+  raiz.querySelectorAll(".foto[data-fixas]:not([data-ok])").forEach(el => { el.dataset.ok = 1; if (el.querySelectorAll("img").length > 1) girar(el); });
   raiz.querySelectorAll(".foto[data-wiki]:not([data-ok])").forEach(async el => {
     el.dataset.ok = 1;
     const fotos = await buscarFotos(el.dataset.wiki.split("|"));
