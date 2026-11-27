@@ -15,9 +15,9 @@
       rampa: { nome: "A rampa, 5h40",
         texto: `Jornada Sênior: três dias de caiaque pelas baías de Guaraqueçaba até a Vila da Barra do Superagui, com dois acampamentos no caminho. É a sua primeira jornada como monitor e, pela regra, a patrulha vai sozinha. Os chefes Casara e Andrei ficam em terra com uma voadeira, e o contato é pelo rádio VHF às 8h, às 12h e às 17h.
 
-        A patrulha: você e a Bia (15, primeira jornada) no caiaque vermelho; a Akemi (17, a mais experiente em canoagem) e o Henrique (16, bom de mapa) no amarelo; o Chico (16, forte e apressado) e a Heloísa (17, entrou no escotismo há menos de dois anos) no azul.
+        A patrulha: você e a Bia (15, primeira jornada) no caiaque vermelho; a Akemi (17, a mais experiente em canoagem) e o Henrique (16, bom de mapa) no amarelo; o Chico (16, forte e apressado) e a Heloísa (17, entrou no escotismo há menos de dois anos) no azul. E a Laura (17), sozinha no caiaque verde, é a navegadora da patrulha: a carta náutica, a tábua de marés e a bússola são responsabilidade dela.
 
-        Rampa de Guaraqueçaba, 5h40. Previsão: 33 °C, vento fraco de manhã, rajadas e temporais isolados à tarde. Maré baixa ao meio-dia, cheia às 18h. Na conferência rápida você nota três coisas: o Chico amarrou o colete no deck do caiaque "porque esquenta"; a Bia trouxe só uma garrafa de 1,5 litro; e o rádio está com metade da bateria, porque o carregador ficou no carro dos chefes, que já foram embora.`,
+        Rampa de Guaraqueçaba, 5h40. Previsão: 33 °C, vento fraco de manhã, rajadas e temporais isolados à tarde. Maré baixa ao meio-dia, cheia às 18h. Na conferência rápida, você e a Laura notam três coisas: o Chico amarrou o colete no deck do caiaque "porque esquenta"; a Bia trouxe só uma garrafa de 1,5 litro; e o rádio está com metade da bateria, porque o carregador ficou no carro dos chefes, que já foram embora.`,
         licao: "Na água, colete é vestido e afivelado, não carregado: ninguém consegue vestir um colete depois de cair. Num dia de calor remando, cada pessoa precisa de pelo menos 3 litros de água. E o rádio é a única linha da patrulha com o resto do mundo. Meia hora de checklist na rampa evita horas de problema na água.",
         escolhas: [
           { t: "Parar tudo e fazer o checklist: colete vestido e afivelado em todos, completar a água de todo mundo na venda da rampa e deixar o rádio carregando no power bank até a saída.", pts: 10, ef: { tempo: -5 }, vai: "rota",
@@ -29,7 +29,7 @@
         ] },
 
       rota: { nome: "Três caminhos",
-        texto: `Primeira parada, 7h. Vocês abrem a carta náutica dentro de um saco estanque. O acampamento do primeiro dia é numa praia da Ilha das Peças, e existem três jeitos de chegar lá:
+        texto: `Primeira parada, 7h. A Laura abre a carta náutica dentro de um saco estanque. O acampamento do primeiro dia é numa praia da Ilha das Peças, e ela mostra os três jeitos de chegar lá:
 
         Pela costa, contornando as margens: uns 18 km, sempre a menos de 300 metros de terra. Chegada por volta das 13h, antes do horário dos temporais.
 
@@ -37,7 +37,7 @@
 
         Pelos canais do manguezal: protegido do vento e com sombra, mais ou menos a mesma distância da costa. Mas muitos canais ficam rasos na maré baixa do meio-dia.
 
-        O Chico quer a travessia: "Em duas horas e meia a gente está deitado na praia." O Henrique prefere o mangue: "Sombra o dia todo." A Akemi olha para você.`,
+        O Chico quer a travessia: "Em duas horas e meia a gente está deitado na praia." O Henrique prefere o mangue: "Sombra o dia todo." A Laura lembra: "A previsão fala em temporal à tarde. Isso tem que entrar na conta." A Akemi olha para você.`,
         licao: "Numa travessia, o risco cresce com a distância da margem: longe da terra, qualquer vento vira onda e qualquer problema vira emergência. Planeje a rota com a maré e com a previsão, e tenha sempre uma 'rota de fuga', um lugar perto onde dá para sair da água. O caminho mais curto quase nunca é o mais seguro.",
         escolhas: [
           { t: "Pela costa: mais longe, mas com terra sempre por perto e chegada antes dos temporais.", pts: 10, vai: "c_calor",
@@ -74,7 +74,7 @@
         ${radio(s) ? "Você liga o rádio: a tela pisca e apaga. Sem bateria. O celular da Akemi tem um tracinho de sinal." : "O rádio está funcionando."} A praia rasa está a poucos metros.`,
         licao: "Insolação com confusão mental é emergência: o corpo perdeu a capacidade de se resfriar. O tratamento é resfriar o mais rápido possível (imersão em água até o pescoço, segurando a pessoa, ou molhar e abanar sem parar) e pedir resgate ao mesmo tempo. Não force água em quem está confuso: pode engasgar. Não espere a pessoa 'voltar a si' sozinha.",
         escolhas: [
-          { t: "Colocar a Bia sentada na água rasa até o pescoço, com a Akemi segurando, enquanto você pede resgate (canal 16 do rádio, os chefes e o 193).", pts: 10, vai: "fim_insolacao_bom",
+          { t: "Colocar a Bia sentada na água rasa até o pescoço, com a Laura segurando a cabeça dela fora d'água, enquanto você pede resgate (canal 16 do rádio, os chefes e o 193).", pts: 10, vai: "fim_insolacao_bom",
             fb: s => radio(s) ? "A ligação cai duas vezes, mas na terceira o chefe Casara entende onde vocês estão. A voadeira chega em 35 minutos. A Bia já sabe o próprio nome de novo." : "O chefe Casara chega em 25 minutos com a voadeira. Na água, a Bia já sabe o próprio nome de novo." },
           { t: "Deitar a Bia na sombra, dar bastante água e esperar ela melhorar antes de chamar alguém.", pts: 3, ef: { saude: -30 }, vai: "fim_insolacao_ruim",
             fb: "Ela engasga com a água e vomita. Meia hora depois, está pior, e só então vocês pedem ajuda." },
@@ -89,7 +89,7 @@
         licao: "Na água rasa, ande arrastando os pés: a arraia foge antes de você pisar. Se ela ferroar, tire a pessoa da água, lave o ferimento e mergulhe o pé em água o mais quente que ela aguente sem se queimar (teste na sua mão) por 30 a 90 minutos. O calor quebra o veneno e alivia a dor. Nada de torniquete, corte, sucção ou gelo. E procure um médico: pedaços do ferrão infeccionam.",
         escolhas: [
           { t: "Tirar o Chico da água, lavar, esquentar água no fogareiro e manter o pé dele em água bem quente (testada na sua mão) por uma hora. Avisar os chefes no contato do meio-dia.", pts: 10, ef: { tempo: -20 }, flag: "arraia", vai: "c_temporal",
-            fb: s => `Em vinte minutos de água quente, a dor cai pela metade. ${radio(s) ? "O rádio chia: 'Entendido, avaliamos à tarde.' A bateria já está num tracinho." : "O chefe Casara pede para vocês avisarem qualquer febre ou inchaço."}` },
+            fb: s => `A Laura acende o fogareiro e testa a temperatura na própria mão a cada minuto. Em vinte minutos de água quente, a dor cai pela metade. ${radio(s) ? "O rádio chia: 'Entendido, avaliamos à tarde.' A bateria já está num tracinho." : "O chefe Casara pede para vocês avisarem qualquer febre ou inchaço."}` },
           { t: "Colocar gelo do isotérmico, enrolado num pano, para diminuir a dor e o inchaço.", pts: 3, flag: ["arraia", "arraiaMal"], vai: "c_temporal",
             fb: "O gelo alivia por um minuto, e depois a dor volta com tudo. O Chico passa a hora seguinte gemendo." },
           { t: "Amarrar um torniquete acima do tornozelo para o veneno não subir pela perna.", pts: 0, flag: ["arraia", "torniquete"], ef: { saude: -10 }, vai: "c_temporal",
@@ -99,7 +99,7 @@
       c_temporal: { nome: "A nuvem couve-flor",
         texto: s => `${s.tempo < 60 ? "Já são quase 15h" : "13h40"}. Faltam uns 3 km para a Ilha das Peças. ${s.flags.arraia ? "O Chico rema com o pé esticado, sem conseguir fazer força. " : ""}${s.flags.cansados ? "Os braços de todos estão moídos depois da manhã inteira contra o vento. " : ""}
 
-        A sudoeste, uma nuvem enorme cresce como uma couve-flor branca, com a base escura e chata. Você ouve um trovão, ainda longe. O vento muda de direção de repente e esfria.
+        A sudoeste, uma nuvem enorme cresce como uma couve-flor branca, com a base escura e chata. A Laura conta os segundos entre o clarão e o trovão: doze. "Uns quatro quilômetros. E está vindo para cá." O vento muda de direção de repente e esfria.
 
         Do lado esquerdo, a uns 200 metros, tem uma praia de areia com mato atrás. A ilha está bem na frente: dá até para ver as barracas de outro grupo.`,
         licao: "Ouviu trovão, você está ao alcance de um raio. Na água, você é o ponto mais alto. Saia da água imediatamente pela margem mais próxima e só volte 30 minutos depois do último trovão. Ficar parado no meio da água esperando o temporal passar é o pior lugar possível.",
@@ -108,7 +108,7 @@
             fb: "Vocês puxam os caiaques para a areia no momento em que caem as primeiras gotas grossas." },
           { t: "Acelerar: em 25 minutos de remada forte vocês chegam ao acampamento.", pts: 2, flag: "raioAgua", ef: { moral: -10 }, vai: "c_raio",
             fb: "Vocês remam forte. Na metade do caminho, o céu fica preto e a chuva vem de lado." },
-          { t: "Juntar os três caiaques lado a lado no meio da água e esperar o temporal passar.", pts: 1, flag: "raioAgua", ef: { moral: -10 }, vai: "c_raio",
+          { t: "Juntar todos os caiaques lado a lado no meio da água e esperar o temporal passar.", pts: 1, flag: "raioAgua", ef: { moral: -10 }, vai: "c_raio",
             fb: "Vocês seguram os caiaques uns nos outros. A chuva chega como uma parede." },
         ] },
 
@@ -135,9 +135,9 @@
           { t: "Espalhar o grupo no mato baixo, cada um agachado em cima do colete, pés juntos, uns 5 metros entre as pessoas.", pts: 10, vai: "c_noite",
             fb: "Quarenta minutos de agonia. Um raio cai na figueira da ponta e arranca um galho do tamanho de um carro. Ninguém se machuca." },
           { t: "Todo mundo embaixo da figueira, que protege da chuva.", pts: 0, flag: "arvore", ef: { saude: -30, moral: -20 }, vai: "c_noite",
-            fb: "Um estalo ensurdecedor. O raio cai na figueira, a corrente corre pelo chão molhado e derruba os seis. A Akemi fica com as pernas dormentes por vinte minutos, e o Henrique tem uma queimadura no ombro, onde estava encostado no tronco." },
+            fb: "Um estalo ensurdecedor. O raio cai na figueira, a corrente corre pelo chão molhado e derruba os sete. A Akemi fica com as pernas dormentes por vinte minutos, e o Henrique tem uma queimadura no ombro, onde estava encostado no tronco." },
           { t: "Todos juntos embaixo da lona, abraçados para se esquentar.", pts: 4, flag: "juntos", ef: { saude: -5 }, vai: "c_noite",
-            fb: "Um raio cai na água a uns 50 metros. Vocês sentem um formigamento nos pés. Se tivesse sido mais perto, teria atingido os seis de uma vez." },
+            fb: "Um raio cai na água a uns 50 metros. Vocês sentem um formigamento nos pés. Se tivesse sido mais perto, teria atingido os sete de uma vez." },
         ] },
 
       c_noite: { nome: "O relatório",
@@ -178,7 +178,7 @@
         escolhas: [
           { t: "Quem se machucou vai com os chefes. A jornada só continua se sobrarem duplas completas e gente em condições.", pts: 10, flag: "desfalque", ef: { moral: -15 },
             vai: s => s.flags.arvore ? "fim_encerrou" : "p_manha",
-            fb: s => s.flags.arvore ? "Sem a Akemi e o Henrique, e com todo mundo abalado pelo raio, não sobra patrulha. A jornada termina aqui." : "O Chico vai para Paranaguá. Os chefes deixam um caiaque individual para a Heloísa. A jornada continua com cinco." },
+            fb: s => s.flags.arvore ? "Sem a Akemi e o Henrique, e com todo mundo abalado pelo raio, não sobra patrulha. A jornada termina aqui." : "O Chico vai para Paranaguá. Os chefes deixam um caiaque individual para a Heloísa. A jornada continua com seis." },
           { t: "Pedir para todos continuarem: os feridos dizem que estão bem, e é a jornada da vida deles.", pts: 1, flag: "teimou", vai: "p_manha",
             fb: "O chefe Andrei respira fundo. \"Tá. Mas qualquer coisa, vocês me chamam.\" Ele não parece convencido." },
           { t: "Encerrar a jornada para todos: uma patrulha sai junta e volta junta.", pts: 7, vai: "fim_encerrou",
@@ -202,7 +202,7 @@
       p_dia2: { nome: "O canal na neblina",
         texto: s => `Segundo dia. ${s.flags.desfalque ? "Sem o Chico, a patrulha está menor e mais quieta. " : ""}Para chegar ao Superagui, vocês precisam atravessar o canal entre as ilhas: 1,2 km de água por onde passa toda a maré da baía e todos os barcos de pesca.
 
-        A maré cheia é às 6h50. Perto desse horário a água fica quase parada (o "estofo"). Depois, a vazante começa a correr forte para o mar.
+        A Laura confere a tábua: maré cheia às 6h50. Perto desse horário a água fica quase parada (o "estofo"). Depois, a vazante começa a correr forte para o mar.
 
         O problema: uma cerração branca e grossa cobre o canal. Não dá para ver a outra margem. Os pescadores da praia dizem que ela levanta lá pelas 8h30. E dá para ouvir motores de barco lá no meio, sem ver de onde vêm.`,
         licao: "Em canal com barcos, a neblina é mais perigosa que a correnteza: um caiaque é quase invisível e o barulho do motor engana a direção. Espere a visibilidade. Para atravessar correnteza, aponte o barco em ângulo contra ela e mire um ponto mais acima na outra margem: a correnteza faz o resto.",
@@ -260,15 +260,15 @@
       p_dirceu: { nome: "A canoa à deriva",
         texto: s => `${s.tempo < 45 ? "15h" : "10h30"}. Já do lado do Superagui, perto de um mangue, vocês veem uma canoa de pesca à deriva, girando devagar. Dentro dela, um senhor caído de lado, de chapéu de palha.
 
-        Ele está consciente, mas confuso. Quando você pergunta o nome, ele responde algo enrolado, que parece "Dirceu". O lado direito da boca está caído, e ele não consegue levantar o braço direito. Tenta se sentar e escorrega de novo.
+        Ele está consciente, mas confuso. Quando você pergunta o nome, ele responde algo enrolado, que parece "Dirceu". O lado direito da boca está caído, e ele não consegue levantar o braço direito. Tenta se sentar e escorrega de novo. A Laura se ajoelha na beira do caiaque: "Seu Dirceu, sorri pra mim. Agora levanta os dois braços." Só o lado esquerdo responde.
 
         ${radio(s) ? "O rádio está sem bateria desde ontem. O celular do Henrique tem sinal fraco." : "O rádio tem bateria."} A Vila da Barra do Superagui fica a uns 2 km, e lá tem posto de saúde e voadeiras.`,
         licao: "AVC: lembre do SAMU. Sorria (a boca fica torta?), Abrace (consegue levantar os dois braços?), Música (consegue repetir uma frase simples?), Urgente (ligue 192). Anote a hora em que os sintomas começaram: o tratamento só funciona nas primeiras horas. Não dê nada pela boca (a pessoa pode engasgar) e nunca deixe a pessoa sozinha.",
         escolhas: [
           { t: "É um AVC: anotar a hora, pedir socorro (rádio no canal 16 ou celular para o 192 e para os chefes) e rebocar a canoa até a vila, com alguém dentro dela segurando ele deitado de lado.", pts: 10, vai: "p_vila",
-            fb: s => `${radio(s) ? "A ligação cai duas vezes, mas o SAMU entende o recado." : "O rádio do posto responde no canal 16."} A Akemi entra na canoa e segura o Seu Dirceu de lado. Quando vocês chegam à vila, uma voadeira já está esperando com o motor ligado.` },
+            fb: s => `${radio(s) ? "A ligação cai duas vezes, mas o SAMU entende o recado." : "O rádio do posto responde no canal 16."} A Laura entra na canoa, segura o Seu Dirceu deitado de lado e escreve na mão, de caneta, a hora em que vocês o encontraram. Quando vocês chegam à vila, uma voadeira já está esperando com o motor ligado.` },
           { t: "Dar água com açúcar: deve ser pressão baixa ou hipoglicemia por causa do sol.", pts: 2, flag: "acucar", ef: { moral: -10 }, vai: "p_vila",
-            fb: "Ele engasga e tosse por um minuto inteiro, ficando roxo. A Akemi o coloca de lado até ele voltar a respirar direito. Vocês perdem um tempo precioso e só então decidem rebocar a canoa até a vila." },
+            fb: "Ele engasga e tosse por um minuto inteiro, ficando roxo. A Laura o coloca de lado até ele voltar a respirar direito. Vocês perdem um tempo precioso e só então decidem rebocar a canoa até a vila." },
           { t: "Prender a canoa na sombra do mangue e remar rápido até a vila para buscar ajuda.", pts: 2, flag: "deixou", ef: { moral: -10 }, vai: "p_vila",
             fb: "Vocês chegam na vila em 20 minutos. A voadeira do posto volta com vocês, mas a canoa não está mais na sombra: a maré a soltou, e ela está encalhada no sol, com ele caído dentro." },
         ] },
@@ -300,10 +300,10 @@
         escolhas: [
           { t: "Parar antes da arrebentação, reunir a patrulha e voltar para a baía, avisando os pescadores por sinais.", pts: 10, vai: "fim_costa",
             fb: "Os pescadores dão de ombros e seguem. Vocês voltam para a baía e fazem o plano original, chegando no fim da tarde, cansados e inteiros." },
-          { t: "Esperar a série passar e irem os três caiaques juntos, remando forte pelo meio.", pts: 1, vai: "fim_barra",
+          { t: "Esperar a série passar e irem todos os caiaques juntos, remando forte pelo meio.", pts: 1, vai: "fim_barra",
             fb: "A série acaba. Vocês remam com tudo. Na metade, a primeira onda da série seguinte levanta à frente, maior que as outras." },
           { t: "Ir um caiaque de cada vez, com os outros esperando atrás da arrebentação para socorrer.", pts: 2, vai: "fim_barra",
-            fb: "O amarelo passa. O azul passa por pouco. Quando chega a sua vez, a onda vem de lado." },
+            fb: "O amarelo passa. O verde, da Laura, passa. O azul passa por pouco. Quando chega a sua vez, a onda vem de lado." },
         ] },
 
       fim_costa: { nome: "Fim", rota: s => { const g = graves(s); return g === 0 ? "fim_costa_bom" : g <= 2 ? "fim_costa_medio" : "fim_costa_ruim"; } },
@@ -312,10 +312,10 @@
       b_travessia: { nome: "No meio da baía",
         texto: `8h40. Vocês estão bem no meio da baía, a 2 km de qualquer margem. O vento, que de manhã era fraco, agora sopra forte de lado, e a água lisa virou um mar de ondinhas com espuma branca. As ondas batem no costado e entram nos caiaques.
 
-        O caiaque azul, do Chico e da Heloísa, está 100 metros atrás, zigue-zagueando. A Heloísa grita que tem muita água dentro do barco. A Ilha das Peças ainda está a uns 2,5 km. Uma ilha menor, fora da rota, está a 1 km, a favor do vento.`,
+        O caiaque azul, do Chico e da Heloísa, está 100 metros atrás, zigue-zagueando. A Heloísa grita que tem muita água dentro do barco. A Ilha das Peças ainda está a uns 2,5 km. A Laura grita, apontando a carta: uma ilha menor, fora da rota, a 1 km, a favor do vento.`,
         licao: "Quando o tempo muda numa travessia, o objetivo deixa de ser o destino e passa a ser a margem mais segura. Junte o grupo (caiaques lado a lado ficam muito mais estáveis) e vá para a terra mais fácil de alcançar, mesmo fora da rota. Remar contra o vento esgota rápido.",
         escolhas: [
-          { t: "Esperar o azul, juntar os três caiaques e ir todos a favor do vento até a ilha menor, fora da rota.", pts: 10, vai: "b_ilha",
+          { t: "Esperar o azul, juntar todos os caiaques e ir a favor do vento até a ilha menor, fora da rota.", pts: 10, vai: "b_ilha",
             fb: "Lado a lado, os caiaques param de balançar. Vocês surfam as ondinhas até uma praia estreita com casas de madeira." },
           { t: "Seguir em frente para a Ilha das Peças: são só 2,5 km, e o azul alcança.", pts: 3, vai: "b_emborcou",
             fb: "Você olha para trás de novo, cinco minutos depois. O caiaque azul não está mais lá. Só um casco virado." },
@@ -343,12 +343,12 @@
         Vocês voltam. As ondas balançam tudo, e a Heloísa está em pânico, tentando subir em cima do caiaque virado, que gira toda vez que ela tenta.`,
         licao: "Depois de virar, a pessoa fica junto do barco: ele flutua e é bem mais fácil de ver que uma cabeça na água. Primeiro as pessoas, depois o equipamento. No resgate em T, o caiaque virado é apoiado atravessado sobre o do socorrista para esvaziar, é desvirado, e a pessoa reembarca com o socorrista segurando o barco. Ninguém deve nadar longas distâncias numa baía com vento.",
         escolhas: [
-          { t: "Fazer o resgate em T: a Akemi garante o Chico, e você esvazia o caiaque azul sobre o seu, desvira e segura firme enquanto os dois reembarcam, um de cada vez.", pts: 10, flag: "emborcou", ef: { tempo: -10 }, vai: "b_temporal_agua",
-            fb: s => s.flags.semColete ? "A Akemi leva o colete até o Chico, que se agarra a ele tossindo. Dez minutos depois, os dois estão de volta no caiaque, encharcados e assustados." : "Dez minutos depois, os dois estão de volta no caiaque, encharcados e assustados." },
+          { t: "Fazer o resgate em T: a Laura, no caiaque individual, que é o mais ágil, garante o Chico, e você esvazia o caiaque azul sobre o seu, desvira e segura firme enquanto os dois reembarcam, um de cada vez.", pts: 10, flag: "emborcou", ef: { tempo: -10 }, vai: "b_temporal_agua",
+            fb: s => s.flags.semColete ? "A Laura alcança o colete em três remadas e leva até o Chico, que se agarra a ele tossindo. Dez minutos depois, os dois estão de volta no caiaque, encharcados e assustados." : "Dez minutos depois, os dois estão de volta no caiaque, encharcados e assustados." },
           { t: "Mandar os dois nadarem empurrando o caiaque até a terra, enquanto vocês vão ao lado.", pts: 1, flag: ["emborcou", "nadaram"], ef: { saude: -25, moral: -10 }, vai: "b_temporal_agua",
             fb: "A terra parece perto, mas não chega nunca. Depois de meia hora, a Heloísa não consegue mais bater as pernas." },
           { t: "Todos se seguram nos caiaques, parados, enquanto você chama socorro pelo rádio.", pts: 5, flag: ["emborcou", "esperouAgua"], ef: { tempo: -20 }, vai: "b_temporal_agua",
-            fb: s => radio(s) ? "O rádio liga, pisca e apaga. Sem bateria. Vocês ficam 20 minutos boiando e gelando, até a Akemi decidir fazer o resgate em T assim mesmo." : "O chefe Casara responde, mas a voadeira está a 40 minutos. Vocês ficam boiando e gelando até a Akemi decidir fazer o resgate em T assim mesmo." },
+            fb: s => radio(s) ? "O rádio liga, pisca e apaga. Sem bateria. Vocês ficam 20 minutos boiando e gelando, até a Laura decidir fazer o resgate em T assim mesmo." : "O chefe Casara responde, mas a voadeira está a 40 minutos. Vocês ficam boiando e gelando até a Laura decidir fazer o resgate em T assim mesmo." },
         ] },
 
       b_temporal_agua: { nome: "Trovão na água",
@@ -369,7 +369,7 @@
         Vocês estão fora da rota. Os chefes acham que vocês estão chegando à Ilha das Peças. ${radio(s) ? "Você tenta o rádio: a bateria acabou. Os celulares estão sem sinal. A Dona Cida diz que só pega sinal no alto do morro, por uma trilha de 40 minutos." : "O rádio funciona, mas o próximo contato combinado é só ao meio-dia."}`,
         licao: "Mudou o plano, avise na hora, pelo meio que tiver. Os chefes só sabem procurar onde vocês disseram que estariam. E numa comunidade vocês são visitantes: peçam licença para acampar, respeitem as regras do lugar e ofereçam ajuda.",
         escolhas: [
-          { t: s => radio(s) ? "Pedir licença à Dona Cida para ficar e mandar uma dupla subir o morro agora mesmo para avisar os chefes da nova posição." : "Chamar os chefes pelo rádio agora, avisar a nova posição e pedir licença à Dona Cida para ficar.", pts: 10, vai: "b_vila",
+          { t: s => radio(s) ? "Pedir licença à Dona Cida para ficar e mandar a Laura e o Henrique subirem o morro agora mesmo para avisar os chefes da nova posição." : "Chamar os chefes pelo rádio agora, avisar a nova posição e pedir licença à Dona Cida para ficar.", pts: 10, vai: "b_vila",
             fb: "\"Fizeram muito bem\", diz o chefe Casara. \"Ficam aí hoje. Amanhã a gente vê o resto.\"" },
           { t: "Montar as barracas na praia logo, antes da chuva, e avisar os chefes no contato do meio-dia.", pts: 4, flag: s => radio(s) ? ["semPermissao", "sumidos"] : "semPermissao", vai: "b_vila",
             fb: s => radio(s) ? "As barracas sobem rápido. Ao meio-dia, o rádio continua morto, e ninguém sobe o morro." : "As barracas sobem rápido. Ao meio-dia, você avisa os chefes." },
@@ -384,22 +384,22 @@
         licao: "Numa emergência em lugar desconhecido, quem conhece o terreno coordena. Ofereça o que você tem (gente, luz, apito, primeiros socorros) e trabalhe sob a coordenação de quem conhece a área. Busca sem coordenação gera mais perdidos. Um ponto fixo com luz e apito na praia ajuda quem está perdido a achar o caminho de volta.",
         escolhas: [
           { t: "Oferecer a patrulha aos pescadores que estão coordenando: vocês fazem um ponto de luz e apito na praia, e uma dupla vai numa canoa com um pescador.", pts: 10, vai: "b_joaquim",
-            fb: "O pescador mais velho aceita na hora. Você e a Akemi entram na canoa dele. Na praia, quatro lanternas e um apito marcam o caminho de volta." },
-          { t: "Dividir a patrulha nos três caiaques e entrar no mangue procurando pelo lado do canal fundo.", pts: 2, flag: "dividiuBusca", vai: "b_joaquim",
-            fb: "Três luzes entram no mangue, cada uma para um lado." },
+            fb: "O pescador mais velho aceita na hora. Você e a Laura entram na canoa dele. Na praia, quatro lanternas e um apito marcam o caminho de volta." },
+          { t: "Dividir a patrulha nos caiaques e entrar no mangue procurando pelo lado do canal fundo.", pts: 2, flag: "dividiuBusca", vai: "b_joaquim",
+            fb: "Quatro luzes entram no mangue, cada uma para um lado." },
           { t: "Ficar na escola: vocês não conhecem o lugar e só iam atrapalhar.", pts: 4, flag: "naoAjudou", ef: { moral: -10 }, vai: "b_joaquim",
             fb: "Vocês ficam no pátio, ouvindo os gritos de \"Joaquiiim!\" ecoando pelo mangue." },
         ] },
 
       b_joaquim: { nome: "Atolado",
-        texto: s => `${s.flags.dividiuBusca ? "No escuro do mangue, os caiaques se separam. Depois de meia hora, o caiaque azul não responde mais ao apito. " : ""}${s.flags.naoAjudou ? "Da escola, vocês ouvem gritos na praia: acharam o Joaquim, mas não conseguem tirar ele. Os pescadores pedem alguém leve. Você e a Akemi correm até lá." : "Às 21h, uma luz na beira do mangue: o Joaquim! Você e a Akemi estão mais perto."}
+        texto: s => `${s.flags.dividiuBusca ? "No escuro do mangue, os caiaques se separam. Depois de meia hora, o caiaque azul não responde mais ao apito. " : ""}${s.flags.naoAjudou ? "Da escola, vocês ouvem gritos na praia: acharam o Joaquim, mas não conseguem tirar ele. Os pescadores pedem alguém leve. Você e a Laura correm até lá." : "Às 21h, uma luz na beira do mangue: o Joaquim! Você e a Laura estão mais perto."}
 
         Ele está atolado no lodo até as coxas, a uns oito metros da margem firme, chorando. A maré está subindo: a água já passa da cintura dele. Cada vez que tenta puxar uma perna, afunda mais.`,
         licao: "Atolado no lodo: não puxe a pessoa com força (a sucção não solta e machuca joelhos e ombros) e não entre na lama. Distribua o peso usando o caiaque, uma tábua ou o remo como ponte e deite em cima. Peça para a pessoa se inclinar para trás e mexer as pernas devagar, em círculos, para entrar água e soltar a sucção. Cave em volta das pernas com as mãos.",
         escolhas: [
           { t: "Empurrar o caiaque pelo lodo até ele como uma ponte, deitar em cima, pedir para ele se inclinar para trás e mexer as pernas devagar enquanto você cava em volta.", pts: 10, vai: "b_dia3",
-            fb: "Cinco minutos que parecem uma hora. Primeiro sai uma perna, depois a outra. O Joaquim se agarra no seu pescoço e não solta mais." },
-          { t: "Você e a Akemi puxam o Joaquim pelos braços, com toda a força, juntos.", pts: 2, flag: "puxou", vai: "b_dia3",
+            fb: "A Laura segura os seus tornozelos para você não escorregar do caiaque. Cinco minutos que parecem uma hora. Primeiro sai uma perna, depois a outra. O Joaquim se agarra no seu pescoço e não solta mais." },
+          { t: "Você e a Laura puxam o Joaquim pelos braços, com toda a força, juntos.", pts: 2, flag: "puxou", vai: "b_dia3",
             fb: "Ele grita. Na terceira puxada, uma perna sai, mas o ombro dele estala. Só com a ajuda de um pescador e uma tábua a outra perna sai." },
           { t: "Ir pelo lodo até ele para ajudar a cavar.", pts: 1, flag: "atolou", ef: { saude: -20 }, vai: "b_dia3",
             fb: "Dois passos e você afunda até os joelhos. Agora são dois atolados, e a água continua subindo. Os pescadores trazem tábuas e tiram vocês dois quinze minutos depois, com a água já no peito do Joaquim." },
@@ -427,7 +427,7 @@
 
         9h20. Uma bifurcação. O GPS mostra que o canal da esquerda é o caminho mais curto até a baía, uns 3 km a menos. Mas na saída, um pescador que limpava rede na rampa tinha dito: "Se forem pelo mangue, peguem sempre o canal da direita. O da esquerda seca na maré baixa."
 
-        A maré está vazando: você já vê a marca molhada nas raízes, meio metro acima da água.`,
+        A maré está vazando: você já vê a marca molhada nas raízes, meio metro acima da água. A Laura mostra a tábua: "Maré baixa ao meio-dia. Se esse canal secar, a gente fica preso até o fim da tarde."`,
         licao: "O conhecimento de quem vive no lugar vale mais do que o mapa do celular. No manguezal, os canais mudam com a maré: um canal navegável às 8h pode virar lama às 11h. Planeje para estar fora dos canais rasos na maré baixa e confira a tábua de marés antes de entrar.",
         escolhas: [
           { t: "Canal da direita, como o pescador disse.", pts: 10, vai: "m_direita",
@@ -508,7 +508,7 @@
       m_noite: { nome: "Luzes no escuro",
         texto: s => `${s.flags.sumidos ? "Às 18h30, o sol se põe atrás da serra" : "A maré enche e, finalmente, os caiaques flutuam. Vocês remam para fora dos canais, mas o sol se põe atrás da serra"} quando a Ilha das Peças ainda está longe. Agora é noite sem lua. A baía é uma superfície preta, e as margens são todas iguais.
 
-        ${radio(s) ? "O rádio está mudo. " : ""}Vocês têm duas lanternas de cabeça e uma lanterna forte. Lá longe, à esquerda, aparecem umas luzes amarelas, como de casas. O Henrique tinha anotado o rumo da bússola até a ilha quando ainda dava para ver: 140 graus.`,
+        ${radio(s) ? "O rádio está mudo. " : ""}Vocês têm duas lanternas de cabeça e uma lanterna forte. Lá longe, à esquerda, aparecem umas luzes amarelas, como de casas. A Laura tinha anotado o rumo da bússola até a ilha quando ainda dava para ver: 140 graus.`,
         licao: "À noite na água, luzes enganam: distância e direção ficam impossíveis de avaliar, e qualquer casa parece o seu destino. Navegue pelo rumo de bússola anotado de dia, com os barcos juntos e uma luz branca visível de todos os lados. Se não houver como navegar com segurança, parar num lugar abrigado até o amanhecer também é uma decisão válida.",
         escolhas: [
           { t: "Remar no rumo de 140 graus pela bússola, caiaques juntos, lanterna acesa e alguém controlando o tempo.", pts: 10, flag: "chegouNoite", vai: "c_noite",
@@ -525,7 +525,7 @@
         Você precisa decidir como passar a noite presos às raízes.`,
         licao: "Ao amarrar um barco em área de maré, deixe folga para a água subir e descer (aqui, mais de um metro). Amarração curta faz o barco ser puxado para baixo na enchente ou ficar pendurado na vazante. Faça rodízio de vigia: alguém acordado controla as amarras, a água e o grupo.",
         escolhas: [
-          { t: "Amarrar com bastante folga, deixar os três caiaques juntos e fazer turnos de vigia de uma hora, em dupla.", pts: 10, vai: "m_dia2",
+          { t: "Amarrar com bastante folga, deixar os caiaques juntos e fazer turnos de vigia de uma hora, em dupla.", pts: 10, vai: "m_dia2",
             fb: "Ninguém dorme direito, mas às 3h, quando a maré vira, os caiaques descem junto com a água, sem drama." },
           { t: "Amarrar curto e firme nas raízes, para os caiaques não se mexerem, e todo mundo tentar dormir.", pts: 1, flag: "virou", ef: { saude: -20, moral: -15 }, vai: "m_dia2",
             fb: "Às 23h, um barulho de água: o caiaque amarelo está com a proa presa embaixo, alagando. A Akemi e o Henrique caem na água no escuro. As mochilas deles afundam no canal." },
@@ -540,7 +540,7 @@
         licao: "Para ser encontrado: vá para um lugar aberto (borda do mangue, praia, água aberta), use cores vivas (colete, lona laranja), movimento e reflexo (espelho, tela do celular, papel-alumínio) e sons em séries de três. Um grupo escondido num canal pode ficar a 100 metros de quem procura e não ser visto.",
         escolhas: [
           { t: "Sair do canal para a borda do mangue, na água aberta, abrir a lona laranja, balançar os coletes e apitar em séries de três.", pts: 10, vai: "m_fim",
-            fb: "Dez minutos depois, a voadeira faz uma curva e vem direto para vocês. O chefe Casara está de pé na proa." },
+            fb: "A Laura usa o espelho da bússola para jogar o reflexo do sol na direção da voadeira. Dez minutos depois, ela faz uma curva e vem direto para vocês. O chefe Casara está de pé na proa." },
           { t: "Remar até a Ilha das Peças por conta própria: com luz, dá para ver o caminho.", pts: 5, flag: "naoSinalizou", ef: { tempo: -10 }, vai: "m_fim",
             fb: "Vocês chegam na ilha às 8h. A voadeira dos chefes passou três vezes a menos de 200 metros de vocês sem ver ninguém. Eles já tinham chamado os Bombeiros." },
           { t: "Ficar no canal esperando: os chefes vão acabar achando vocês.", pts: 1, flag: "naoSinalizou", ef: { tempo: -20 }, vai: "m_fim",
@@ -587,12 +587,12 @@
 
         Vocês tinham um plano seguro para o último dia. Trocaram por um convite bonito. Mar aberto não perdoa empolgação.` },
 
-      fim_costa_bom: { fim: true, tipo: "bom", titulo: "Superagui, seis de seis",
-        texto: s => `Terceiro dia, 15h. Os três caiaques encostam na areia da Barra do Superagui com a patrulha inteira${s.flags.desfalque ? ", menos o Chico, que espera vocês na praia com o pé enfaixado, gritando mais alto que todo mundo" : ""}. Os chefes aplaudem da praia.
+      fim_costa_bom: { fim: true, tipo: "bom", titulo: "Superagui, sete de sete",
+        texto: s => `Terceiro dia, 15h. Os quatro caiaques encostam na areia da Barra do Superagui com a patrulha inteira${s.flags.desfalque ? ", menos o Chico, que espera vocês na praia com o pé enfaixado, gritando mais alto que todo mundo" : ""}. Os chefes aplaudem da praia.
 
-        Uma semana depois, chega uma mensagem da filha do Seu Dirceu: ele está se recuperando, sem sequelas graves. O médico disse que a hora anotada no papel foi o que permitiu o tratamento.
+        Uma semana depois, chega uma mensagem da filha do Seu Dirceu: ele está se recuperando, sem sequelas graves. O médico disse que a hora que a Laura anotou na mão foi o que permitiu o tratamento.
 
-        No relatório da jornada, o chefe Casara escreve uma frase só: "Liderança é tomar a decisão certa quando a errada parece mais fácil."` },
+        A carta náutica da Laura, cheia de anotações de maré e horários, vira material de treinamento da tropa. No relatório da jornada, o chefe Casara escreve uma frase só: "Liderança é tomar a decisão certa quando a errada parece mais fácil."` },
       fim_costa_medio: { fim: true, tipo: "medio", titulo: "Chegaram, mas não do jeito que deveriam",
         texto: s => `Vocês chegam ao fim da jornada. ${s.flags.escondeu ? "Mas na avaliação, os chefes descobrem o que foi escondido no relatório da primeira noite, e a confiança leva tempo para voltar. " : ""}${s.flags.colisao ? "A Akemi leva oito pontos no braço. " : ""}${s.flags.deriva || s.flags.nadou ? "O susto na correnteza do canal vira assunto da tropa por meses. " : ""}${s.flags.acucar || s.flags.deixou ? "O Seu Dirceu sobrevive, mas fica com o braço direito fraco. O médico diz que cada minuto perdido contou. " : "O Seu Dirceu se recupera bem, em parte graças a vocês. "}
 
@@ -607,7 +607,7 @@
 
         A patrulha chega ao Superagui no fim da tarde${s.flags.viaLuz ? ", depois de um caminho que ninguém tinha planejado" : ""}. Saíram da rota no primeiro dia, mas cada decisão a partir dali foi a certa.
 
-        Meses depois, a escola da vila manda uma carta para a Tropa Sênior Anhangava, com um desenho do Joaquim: três caiaques coloridos, seis escoteiros e um menino no meio deles.` },
+        Meses depois, a escola da vila manda uma carta para a Tropa Sênior Anhangava, com um desenho do Joaquim: quatro caiaques coloridos, sete escoteiros e um menino no meio deles.` },
       fim_vila_medio: { fim: true, tipo: "medio", titulo: "O Joaquim está bem. Vocês, mais ou menos.",
         texto: s => `O Joaquim passa a noite em casa, ${s.flags.puxou ? "com o braço numa tipoia por causa do ombro deslocado" : s.flags.atolou ? "assustado, mas inteiro, depois de ver mais gente atolada do que esperava" : "assustado, mas inteiro"}. ${s.flags.sumidos ? "Os chefes passaram horas procurando vocês no escuro, e a Polícia Ambiental foi acionada. Esse vai ser o assunto da próxima reunião de pais. " : ""}${s.flags.culpou ? "E a patrulha vai levar um tempo para voltar a confiar no monitor. " : ""}
 
@@ -620,7 +620,7 @@
       fim_mangue_bom: { fim: true, tipo: "bom", titulo: "Uma noite no mangue",
         texto: `A voadeira leva os caiaques a reboque até a Ilha das Peças, onde vocês tomam o café da manhã mais feliz da vida. A jornada é encerrada ali: os chefes não querem arriscar mais nada depois de uma noite fora.
 
-        Mas na avaliação, o chefe Andrei faz questão de dizer: uma patrulha que passa uma noite inesperada no mangue, sem ninguém machucado, sem pânico e sendo encontrada em dez minutos, fez quase tudo certo. O "quase" foi a escolha do caminho.` },
+        Mas na avaliação, o chefe Andrei faz questão de dizer: uma patrulha que passa uma noite inesperada no mangue, sem ninguém machucado, sem pânico e sendo encontrada em dez minutos graças ao espelho da Laura, fez quase tudo certo. O "quase" foi a escolha do caminho.` },
       fim_mangue_medio: { fim: true, tipo: "medio", titulo: "Inteiros, mas por pouco",
         texto: s => `Os chefes levam todo mundo de volta a Guaraqueçaba. A jornada acaba no segundo dia. ${s.flags.virou ? "Duas mochilas, dois sacos de dormir e um celular ficaram no fundo do canal. " : ""}${s.flags.salobra ? "A Bia e o Chico passam a manhã tomando soro no posto, desidratados. " : ""}${s.flags.naoSinalizou ? "Os Bombeiros foram acionados por um grupo que estava escondido a poucos metros da voadeira. " : ""}
 
