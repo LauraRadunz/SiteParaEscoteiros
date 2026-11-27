@@ -332,3 +332,31 @@ addEventListener("resize", aoRolar);
 
 window.Rumo = { paginas, app, abrirModal, esc, revelar };
 document.addEventListener("DOMContentLoaded", () => { rotear(); aoRolar(); });
+
+/* ---------- funcionar sem internet (PWA) ---------- */
+if ("serviceWorker" in navigator && window.isSecureContext && location.protocol !== "file:") {
+  navigator.serviceWorker.register("sw.js").catch(() => {});
+  const btn = document.getElementById("offlineBtn");
+  let salvo = false; try { salvo = localStorage.getItem("offlineOk") === "1"; } catch {}
+  btn.hidden = false;
+  if (salvo) btn.textContent = "✅ Disponível sem internet · atualizar";
+  btn.onclick = async () => {
+    const urls = [...PLANTAS, ...NUVENS, ...NUVENS_ESPECIAIS, ...NOS].flatMap(i => [i.img, ...(i.fotos || [])]).filter(Boolean);
+    const cache = await caches.open("rumo-fotos");
+    btn.disabled = true; let n = 0, falhas = 0;
+    for (const u of urls) {
+      try {
+        const abs = new URL(u, location.href).href;
+        if (!(await cache.match(abs))) {
+          const r = await fetch(abs, { mode: abs.startsWith(location.origin) ? "same-origin" : "no-cors" });
+          await cache.put(abs, r);
+          await new Promise(res => setTimeout(res, 120));
+        }
+      } catch { falhas++; }
+      btn.textContent = `📥 Salvando fotos... ${++n}/${urls.length}`;
+    }
+    btn.disabled = false;
+    btn.textContent = falhas ? `⚠️ Salvo, mas ${falhas} fotos falharam · tentar de novo` : "✅ Pronto! O site funciona sem internet";
+    if (!falhas) try { localStorage.setItem("offlineOk", "1"); } catch {}
+  };
+}
