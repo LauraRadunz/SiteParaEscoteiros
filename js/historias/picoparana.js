@@ -3,7 +3,7 @@ window.HISTORIAS.picoparana = {
   id: "picoparana", titulo: "Neblina no Pico Paraná", inicio: "madrugada",
   nos: {
     madrugada: { nome: "O horário de retorno",
-      texto: `Feriado de novembro. Uma equipe da Tropa Sênior Anhangava está acampada no A1, o primeiro acampamento a caminho do Pico Paraná, o ponto mais alto do Sul do Brasil (1.877 m). O chefe Casara vai ficar no A1 com um rádio comunicador. O ataque ao cume é com você, a Akemi (17), o Chico (16), o Henrique (16) e a Heloísa (quase 17, que entrou no escotismo há menos de dois anos e nunca fez uma montanha assim).
+      texto: `Feriado de novembro. Uma equipe da Tropa Sênior Anhangava está acampada no A1, o primeiro acampamento a caminho do Pico Paraná, o ponto mais alto do Sul do Brasil (1.877 m). O chefe Casara vai ficar no A1 com um rádio comunicador. O ataque ao cume é com você, a Akemi (17), o Chico (16), o Henrique (16) e a Heloísa (quase 17).
 
       São 4h50. O céu está limpo e estrelado, mas a previsão diz que uma frente fria entra à tarde. Na luz do amanhecer, você vê sobre o Caratuva, a montanha vizinha, uma nuvem lisa em forma de disco, parada. O vento está mais forte do que ontem.
 

@@ -3,19 +3,21 @@
 (() => {
   const GRAVES = ["biaMal", "arraiaMal", "torniquete", "arvore", "juntos", "raioAgua", "escondeu", "teimou", "colisao", "deriva", "nadou",
     "acucar", "deixou", "nadaram", "esperouAgua", "semPermissao", "sumidos", "dividiuBusca", "naoAjudou", "puxou", "atolou", "culpou",
-    "salobra", "sede", "separou", "maisPerdidos", "virou", "naoSinalizou", "semColete"];
+    "salobra", "sede", "separou", "maisPerdidos", "virou", "naoSinalizou", "semColete", "terral", "contraVento", "reboque"];
   const graves = s => GRAVES.filter(f => s.flags[f]).length;
+  // Final bom só sem nenhum erro grave e com a patrulha inteira; um único erro já tira o final bom
+  const nivel = s => { const g = graves(s); return g === 0 && s.saude >= 60 ? "bom" : g <= 1 && s.saude >= 30 ? "medio" : "ruim"; };
   const radio = s => s.flags.semCarga;
 
   window.HISTORIAS = window.HISTORIAS || {};
   window.HISTORIAS.lagamar = {
-    id: "lagamar", titulo: "Jornada no Lagamar", inicio: "rampa",
+    id: "lagamar", titulo: "Jornada no Lagamar", inicio: "rampa", embaralhar: true,
     nos: {
       /* ================= PRÓLOGO ================= */
       rampa: { nome: "A rampa, 5h40",
         texto: `Jornada Sênior: três dias de caiaque pelas baías de Guaraqueçaba até a Vila da Barra do Superagui, com dois acampamentos no caminho. É a sua primeira jornada como monitor e, pela regra, a patrulha vai sozinha. Os chefes Casara e Andrei ficam em terra com uma voadeira, e o contato é pelo rádio VHF às 8h, às 12h e às 17h.
 
-        A patrulha: você e a Bia (15, primeira jornada) no caiaque vermelho; a Akemi (17, a mais experiente em canoagem) e o Henrique (16, bom de mapa) no amarelo; o Chico (16, forte e apressado) e a Heloísa (17, entrou no escotismo há menos de dois anos) no azul. E no caiaque verde vão a Laura (17), a navegadora da patrulha, com a carta náutica, a tábua de marés e a bússola sob responsabilidade dela, e o Arthur (16), o remador mais forte da tropa, que leva o kit de primeiros socorros.
+        A patrulha: você e a Bia (15, primeira jornada) no caiaque vermelho; a Akemi (17, a mais experiente em canoagem) e o Henrique (16, bom de mapa) no amarelo; o Chico (16, forte e apressado) e a Heloísa (17) no azul. E no caiaque verde vão a Laura (17), a navegadora da patrulha, com a carta náutica, a tábua de marés e a bússola sob responsabilidade dela, e o Arthur (16), o remador mais forte da tropa, que leva o kit de primeiros socorros.
 
         Rampa de Guaraqueçaba, 5h40. Previsão: 33 °C, vento fraco de manhã, rajadas e temporais isolados à tarde. Maré baixa ao meio-dia, cheia às 18h. Na conferência rápida, você e a Laura notam três coisas: o Chico amarrou o colete no deck do caiaque "porque esquenta"; a Bia trouxe só uma garrafa de 1,5 litro; e o rádio está com metade da bateria, porque o carregador ficou no carro dos chefes, que já foram embora.`,
         licao: "Na água, colete é vestido e afivelado, não carregado: ninguém consegue vestir um colete depois de cair. Num dia de calor remando, cada pessoa precisa de pelo menos 3 litros de água. E o rádio é a única linha da patrulha com o resto do mundo. Meia hora de checklist na rampa evita horas de problema na água.",
@@ -113,7 +115,7 @@
         ] },
 
       c_raio: { nome: "Cabelo arrepiado",
-        texto: `Um clarão branco e um estrondo ao mesmo tempo, como uma explosão. O raio caiu na água a menos de 200 metros. Os pelos do seu braço estão arrepiados e a nuca formiga. A Heloísa está chorando. A chuva é tão forte que mal dá para ver o caiaque do lado.
+        texto: `Um clarão branco e um estrondo ao mesmo tempo, como uma explosão. O raio caiu na água a menos de 200 metros. Os pelos do seu braço estão arrepiados e a nuca formiga. Ninguém consegue falar. A chuva é tão forte que mal dá para ver o caiaque do lado.
 
         A margem mais próxima é um paredão de mangue a uns 150 metros. O acampamento está a mais de um quilômetro.`,
         licao: "Pelo arrepiado ou formigamento significam que um raio pode cair muito perto. Na água, a única saída é chegar à terra o mais rápido possível. Separem os barcos (uns 15 metros) para que um raio não atinja todo mundo e sempre sobre alguém para socorrer. Vítima de raio não fica 'eletrizada': pode ser tocada e precisa de RCP imediata se não estiver respirando.",
@@ -248,7 +250,7 @@
       p_tarde: { nome: "Seis horas de espera",
         texto: `10h. A neblina já foi embora, mas vocês decidiram esperar o estofo da tarde. A praia está quente e não tem muito o que fazer.
 
-        O Henrique e o Chico aparecem de sunga: "A gente vai nadar até aquele banco de areia no meio do canal. Tá pertinho, e a gente vai de colete." A vazante está correndo forte.`,
+        O Henrique e o Arthur aparecem de sunga: "A gente vai nadar até aquele banco de areia no meio do canal. Tá pertinho, e a gente vai de colete." A vazante está correndo forte.`,
         licao: "Canal de maré não é piscina: a correnteza pode passar de 1 metro por segundo, mais rápido do que qualquer pessoa nada. Banco de areia no meio do canal some quando a maré muda. Numa jornada, ninguém entra na água fora do planejado, e o tempo de espera também é tempo de patrulha: descanso, sombra, comida, revisão da rota.",
         escolhas: [
           { t: "Não: ninguém entra no canal. Vocês fazem um lanche na sombra e revisam juntos a rota da tarde.", pts: 10, vai: "p_dirceu",
@@ -280,14 +282,14 @@
 
         Amanhã é o último dia: 14 km pela baía protegida até a chegada. Mas um grupo de pescadores amigos do Seu Dirceu, agradecidos, oferece: "Amanhã cedo a gente vai pro lado da Ilha do Mel, por fora, pelo mar. Vocês vão junto, remando do lado dos barcos. É muito mais bonito que a baía." Metade da patrulha se anima na hora.
 
-        ${s.moral < 50 ? "Mas você olha para a patrulha e vê gente esgotada: a Bia mal fala, e a Heloísa chorou escondida no banheiro do posto." : "A patrulha está cansada, mas inteira e animada."}`,
+        ${s.moral < 50 ? "Mas você olha para a patrulha e vê gente esgotada: a Bia mal fala, e o Henrique dormiu sentado no banco do posto." : "A patrulha está cansada, mas inteira e animada."}`,
         licao: "Mar aberto é outro esporte: ondas, arrebentação na barra e nenhuma margem para sair da água. Uma patrulha cansada, com o plano feito para baía protegida, não troca de rota no último dia por empolgação. E saber encerrar quando o grupo está no limite também é liderança.",
         escolhas: [
-          { t: "Agradecer o convite e manter o plano: último dia pela baía protegida, saindo cedo para fugir do calor.", pts: 10, se: s => s.moral >= 50, vai: "fim_costa",
+          { t: "Agradecer o convite e manter o plano: último dia pela baía protegida, saindo cedo para fugir do calor.", pts: 10, se: s => s.moral >= 50, vai: "p_terral",
             fb: "Os pescadores entendem. \"Baía é mais tranquila mesmo.\" Vocês dormem cedo." },
           { t: "Encerrar a jornada aqui: já foi coisa demais para três dias.", pts: 6, se: s => s.moral >= 50, flag: "encerrouVila", vai: "fim_encerrou" },
           { t: "Conversar com a patrulha e os chefes e encerrar a jornada aqui: o grupo está no limite.", pts: 10, se: s => s.moral < 50, flag: "encerrouVila", vai: "fim_encerrou" },
-          { t: "Manter o plano pela baía: falta só um dia.", pts: 5, se: s => s.moral < 50, vai: "fim_costa",
+          { t: "Manter o plano pela baía: falta só um dia.", pts: 5, se: s => s.moral < 50, vai: "p_terral",
             fb: "O último dia é um arrastar de remos em silêncio. Vocês chegam, mas ninguém comemora." },
           { t: "Aceitar o convite: com os barcos dos pescadores do lado, o mar aberto fica seguro.", pts: 1, vai: "p_barra" },
         ] },
@@ -298,15 +300,45 @@
         Na barra, as ondas quebram em séries de três ou quatro, com quase 1,5 metro, em vários pontos ao mesmo tempo. Lá na frente, os pescadores acenam: "Vem pelo meio, rápido, entre uma série e outra!" O seu caiaque, com a Bia, é o último da fila.`,
         licao: "Arrebentação é o lugar mais perigoso para um caiaque: a onda que quebra vira o barco e arrasta tudo, pessoas, remos e cascos batendo uns nos outros. Sem treino específico, não se entra. Voltar atrás numa decisão errada é melhor do que insistir nela.",
         escolhas: [
-          { t: "Parar antes da arrebentação, reunir a patrulha e voltar para a baía, avisando os pescadores por sinais.", pts: 10, vai: "fim_costa",
-            fb: "Os pescadores dão de ombros e seguem. Vocês voltam para a baía e fazem o plano original, chegando no fim da tarde, cansados e inteiros." },
+          { t: "Parar antes da arrebentação, reunir a patrulha e voltar para a baía, avisando os pescadores por sinais.", pts: 10, vai: "p_terral",
+            fb: "Os pescadores dão de ombros e seguem. Vocês voltam para a baía e retomam o plano original." },
           { t: "Esperar a série passar e irem todos os caiaques juntos, remando forte pelo meio.", pts: 1, vai: "fim_barra",
             fb: "A série acaba. Vocês remam com tudo. Na metade, a primeira onda da série seguinte levanta à frente, maior que as outras." },
           { t: "Ir um caiaque de cada vez, com os outros esperando atrás da arrebentação para socorrer.", pts: 2, vai: "fim_barra",
             fb: "O amarelo passa. O verde, da Laura e do Arthur, passa. O azul passa por pouco. Quando chega a sua vez, a onda vem de lado." },
         ] },
 
-      fim_costa: { nome: "Fim", rota: s => { const g = graves(s); return g === 0 ? "fim_costa_bom" : g <= 2 ? "fim_costa_medio" : "fim_costa_ruim"; } },
+      p_terral: { nome: "A água lisa",
+        texto: s => `Terceiro dia, 9h. Faltam uns 7 km para a chegada${s.flags.naVila ? ", e os pescadores da vila já voltaram para casa" : ""}. Durante a noite o vento virou: agora sopra firme da terra para a baía, vindo das matas da serra. Perto da margem, a água está lisa como um espelho, sem nenhuma onda. Parece o dia mais calmo da jornada.
+
+        À frente, uma enseada larga. Contornando pela margem são uns 5 km a mais, com o sol subindo. Cortando em linha reta, são 2 km, e com o vento soprando nas costas vocês chegariam voando. O Arthur já está rindo: "Com esse vento a gente nem precisa remar."
+
+        Você olha para o meio da enseada: lá longe, a água começa a ficar riscada de branco.`,
+        licao: "Vento terral (da terra para a água) engana: perto da margem a água fica lisa, porque a terra 'protege', mas quanto mais longe você vai, maiores ficam as ondas. E o vento leva para longe da terra: quem cansa, vira ou quer voltar precisa remar contra ele. Com terral, fique colado na margem, mesmo que seja mais longe.",
+        escolhas: [
+          { t: "Contornar a enseada colado na margem, com uma parada a cada hora.", pts: 10, ef: { tempo: -15 }, vai: s => s.flags.naVila ? "b_fim" : "fim_costa",
+            fb: "O Arthur reclama dos 5 km a mais. Na metade da enseada, vocês veem um barco de pesca pequeno lá no meio, batendo nas ondas, voltando com dificuldade." },
+          { t: "Cortar a enseada: a água está lisa e o vento empurra vocês na direção certa.", pts: 2, flag: "terral", vai: "p_terral2",
+            fb: "Os primeiros 500 metros são uma delícia. Depois, as ondas começam a crescer atrás de vocês, e a ponta do outro lado não parece chegar mais perto." },
+          { t: "Pedir aos chefes que rebocassem os caiaques com a voadeira até a chegada: o grupo está cansado e a água parece boa para isso.", pts: 4, flag: "reboque", vai: s => s.flags.naVila ? "b_fim" : "fim_costa",
+            fb: "Os chefes rebocam vocês, mas a jornada termina num barco a motor. Na avaliação, o chefe Casara pergunta por que a patrulha não parou numa praia para descansar." },
+        ] },
+
+      p_terral2: { nome: "Empurrados para fora",
+        texto: `No meio da enseada, o vento ficou forte, e as ondas, que vêm de trás, fazem os caiaques surfarem de lado. Você percebe uma coisa ruim: o vento não está empurrando vocês para a ponta do outro lado. Está empurrando para a boca da baía, onde ela se abre para o mar.
+
+        O caiaque vermelho, o seu, está pesado: a Bia está com bolhas nas mãos e rema fraco. A margem de onde vocês saíram está a 1 km, contra o vento. A ponta do outro lado está a 1 km, mas de lado para o vento.`,
+        licao: "Se o vento estiver levando você para longe, não lute de frente contra ele: reme na diagonal para a terra mais próxima que fique de lado para o vento, mesmo que seja longe do seu destino. Juntar os barcos e pedir ajuda cedo, enquanto todos ainda têm força, é muito melhor do que esperar alguém virar.",
+        escolhas: [
+          { t: "Juntar o grupo, avisar os chefes e remar todos na diagonal para a ponta mais próxima, de lado para o vento, aceitando sair longe da rota.", pts: 10, vai: s => s.flags.naVila ? "b_fim" : "fim_costa",
+            fb: "Quarenta minutos de remada dura, de lado para as ondas. Vocês saem numa praia de pedras, 1,5 km fora da rota, com os braços tremendo. Mas na terra." },
+          { t: "Dar meia-volta e remar de volta para a margem de onde saíram: é a única terra que vocês conhecem.", pts: 3, flag: "contraVento", ef: { saude: -25, moral: -15 }, vai: s => s.flags.naVila ? "b_fim" : "fim_costa",
+            fb: "Contra o vento, cada remada rende um palmo. Depois de uma hora, a Bia larga o remo e chora de dor nas mãos. É a voadeira dos chefes que finalmente leva vocês de volta." },
+          { t: "Continuar no rumo da chegada: já foi metade do caminho, e voltar agora seria perder o esforço.", pts: 0, flag: "contraVento", ef: { saude: -30, moral: -20 }, vai: s => s.flags.naVila ? "b_fim" : "fim_costa",
+            fb: s => `A ponta passa longe, à direita. Na boca da baía, as ondas viram o caiaque azul. Um barco de pesca que voltava do mar tira ${s.flags.desfalque ? "a Heloísa" : "o Chico e a Heloísa"} da água, já do lado de fora da barra.` },
+        ] },
+
+      fim_costa: { nome: "Fim", rota: s => "fim_costa_" + nivel(s) },
 
       /* ================= ROTA 2: A TRAVESSIA ================= */
       b_travessia: { nome: "No meio da baía",
@@ -340,13 +372,13 @@
       b_emborcou: { nome: "O caiaque virado",
         texto: s => `O caiaque azul virou. A Heloísa está agarrada ao casco, com o colete. ${s.flags.semColete ? "O Chico está sem colete: o dele soltou do deck e está boiando a uns dez metros. Ele nada atrás do colete, contra as ondas, e já está engolindo água." : "O Chico está do outro lado do casco, segurando o remo, gritando que está bem."}
 
-        Vocês voltam. As ondas balançam tudo, e a Heloísa está em pânico, tentando subir em cima do caiaque virado, que gira toda vez que ela tenta.`,
+        Vocês voltam. As ondas balançam tudo, e o caiaque virado gira toda vez que alguém tenta se apoiar nele.`,
         licao: "Depois de virar, a pessoa fica junto do barco: ele flutua e é bem mais fácil de ver que uma cabeça na água. Primeiro as pessoas, depois o equipamento. No resgate em T, o caiaque virado é apoiado atravessado sobre o do socorrista para esvaziar, é desvirado, e a pessoa reembarca com o socorrista segurando o barco. Ninguém deve nadar longas distâncias numa baía com vento.",
         escolhas: [
           { t: "Fazer o resgate em T: a Laura e o Arthur, no caiaque verde, garantem o Chico, e você esvazia o caiaque azul sobre o seu, desvira e segura firme enquanto os dois reembarcam, um de cada vez.", pts: 10, flag: "emborcou", ef: { tempo: -10 }, vai: "b_temporal_agua",
             fb: s => s.flags.semColete ? "O Arthur rema forte enquanto a Laura estica o braço, pega o colete e leva até o Chico, que se agarra a ele tossindo. Dez minutos depois, os dois estão de volta no caiaque, encharcados e assustados." : "Dez minutos depois, os dois estão de volta no caiaque, encharcados e assustados." },
           { t: "Mandar os dois nadarem empurrando o caiaque até a terra, enquanto vocês vão ao lado.", pts: 1, flag: ["emborcou", "nadaram"], ef: { saude: -25, moral: -10 }, vai: "b_temporal_agua",
-            fb: "A terra parece perto, mas não chega nunca. Depois de meia hora, a Heloísa não consegue mais bater as pernas." },
+            fb: "A terra parece perto, mas não chega nunca. Depois de meia hora, nem o Chico consegue mais bater as pernas." },
           { t: "Todos se seguram nos caiaques, parados, enquanto você chama socorro pelo rádio.", pts: 5, flag: ["emborcou", "esperouAgua"], ef: { tempo: -20 }, vai: "b_temporal_agua",
             fb: s => radio(s) ? "O rádio liga, pisca e apaga. Sem bateria. Vocês ficam 20 minutos boiando e gelando, até a Laura decidir fazer o resgate em T assim mesmo." : "O chefe Casara responde, mas a voadeira está a 40 minutos. Vocês ficam boiando e gelando até a Laura decidir fazer o resgate em T assim mesmo." },
         ] },
@@ -411,15 +443,17 @@
         Antes de seguir para o último dia, os chefes reúnem a patrulha na praia. O chefe Andrei olha para você: "Monitor, me explica como foi o dia de ontem."`,
         licao: "Uma boa avaliação começa assumindo as próprias decisões: o que eu decidi, por quê, o que aconteceu e o que faria diferente. Culpar o vento, a sorte ou um colega impede a patrulha de aprender. É assim que o Sistema de Patrulhas transforma erro em experiência.",
         escolhas: [
-          { t: "Contar tudo na ordem, assumir a escolha da rota como sua e dizer o que faria diferente.", pts: 10, vai: "b_fim",
+          { t: "Contar tudo na ordem, assumir a escolha da rota como sua e dizer o que faria diferente.", pts: 10, vai: "b_ultimo",
             fb: "O chefe Andrei escuta até o fim. \"É isso que eu queria ouvir. Agora vamos terminar essa jornada.\"" },
-          { t: s => s.flags.viaLuz ? "Explicar que o mangue e a maré enganaram vocês, e que vocês fizeram o possível." : "Explicar que o vento mudou de repente, sem aviso, e que vocês fizeram o possível.", pts: 3, vai: "b_fim",
+          { t: s => s.flags.viaLuz ? "Explicar que o mangue e a maré enganaram vocês, e que vocês fizeram o possível." : "Explicar que o vento mudou de repente, sem aviso, e que vocês fizeram o possível.", pts: 3, vai: "b_ultimo",
             fb: s => s.flags.viaLuz ? "\"A tábua de marés estava no seu saco estanque\", diz o chefe Andrei. Silêncio." : "\"O vento estava na previsão\", diz o chefe Andrei, mostrando o celular. \"Rajadas à tarde.\" Silêncio." },
-          { t: s => `Dizer que a ideia da rota foi do ${s.flags.viaLuz ? "Henrique" : "Chico"}.`, pts: 0, flag: "culpou", ef: { moral: -20 }, vai: "b_fim",
+          { t: s => `Dizer que a ideia da rota foi do ${s.flags.viaLuz ? "Henrique" : "Chico"}.`, pts: 0, flag: "culpou", ef: { moral: -20 }, vai: "b_ultimo",
             fb: s => `O ${s.flags.viaLuz ? "Henrique" : "Chico"} olha para você sem acreditar. Ele passa o resto da jornada sem falar com você.` },
         ] },
 
-      b_fim: { nome: "Fim", rota: s => { const g = graves(s); return g === 0 ? "fim_vila_bom" : g <= 2 ? "fim_vila_medio" : "fim_vila_ruim"; } },
+      b_ultimo: { nome: "Último dia", rota: s => { s.flags.naVila = true; return "p_terral"; } },
+
+      b_fim: { nome: "Fim", rota: s => "fim_vila_" + nivel(s) },
 
       /* ================= ROTA 3: O MANGUEZAL ================= */
       m_canais: { nome: "A bifurcação",
@@ -467,14 +501,14 @@
         ] },
 
       m_atolado: { nome: "A lama",
-        texto: `A lama é muito pior do que parecia. No terceiro passo, a Heloísa afunda até a metade da coxa. Ela tenta puxar uma perna e afunda a outra. Grita e começa a se debater, cada vez mais presa.`,
+        texto: `A lama é muito pior do que parecia. O Chico, apressado, vai na frente puxando o caiaque. No terceiro passo, afunda até a metade da coxa. Tenta puxar uma perna e afunda a outra. Grita e começa a se debater, cada vez mais presa.`,
         licao: "Atolado: não se debata e não puxe com força. Incline o corpo para trás para espalhar o peso e mexa as pernas devagar, em círculos, para entrar água e soltar a sucção. Quem ajuda fica em cima de algo que distribui o peso (caiaque, remo, tábua) e nunca entra na lama.",
         escolhas: [
-          { t: "Pedir calma, que ela se incline para trás e mexa as pernas devagar, e chegar até ela deitado em cima do caiaque, oferecendo o remo.", pts: 10, ef: { tempo: -15 }, vai: "m_espera",
-            fb: "Dez minutos de paciência e ela sai, deitada sobre o remo. Todos desistem de arrastar os caiaques: vão esperar a maré." },
-          { t: "O Chico e a Akemi puxam a Heloísa pelos braços com toda a força.", pts: 2, flag: "puxou", ef: { saude: -15 }, vai: "m_espera",
-            fb: "Ela sai, mas o joelho torce, e ela não consegue mais apoiar a perna direito. O tênis ficou para sempre na lama." },
-          { t: "Ir até ela pela lama, rápido, antes que ela afunde mais.", pts: 1, flag: "atolou", ef: { saude: -20, tempo: -20 }, vai: "m_espera",
+          { t: "Pedir calma, que ele se incline para trás e mexa as pernas devagar, e chegar até ele deitado em cima do caiaque, oferecendo o remo.", pts: 10, ef: { tempo: -15 }, vai: "m_espera",
+            fb: "Dez minutos de paciência e ele sai, deitado sobre o remo. Todos desistem de arrastar os caiaques: vão esperar a maré." },
+          { t: "A Akemi e o Arthur puxam o Chico pelos braços com toda a força.", pts: 2, flag: "puxou", ef: { saude: -15 }, vai: "m_espera",
+            fb: "Ele sai, mas o joelho torce, e ele não consegue mais apoiar a perna direito. O tênis ficou para sempre na lama." },
+          { t: "Ir até ele pela lama, rápido, antes que afunde mais.", pts: 1, flag: "atolou", ef: { saude: -20, tempo: -20 }, vai: "m_espera",
             fb: "Agora são dois atolados. Uma hora de luta, gritos e lama até o peito até os dois saírem, sem força e com cortes de concha nas pernas." },
         ] },
 
@@ -547,7 +581,7 @@
             fb: "A voadeira passa e volta várias vezes. Só às 11h um helicóptero dos Bombeiros vê o laranja de um colete entre as árvores." },
         ] },
 
-      m_fim: { nome: "Fim", rota: s => { const g = graves(s); return g === 0 ? "fim_mangue_bom" : g <= 2 ? "fim_mangue_medio" : "fim_mangue_ruim"; } },
+      m_fim: { nome: "Fim", rota: s => "fim_mangue_" + nivel(s) },
 
       /* ================= FINAIS ================= */
       fim_insolacao_bom: { fim: true, tipo: "medio", titulo: "A jornada que acabou na primeira manhã",
@@ -596,9 +630,11 @@
       fim_costa_medio: { fim: true, tipo: "medio", titulo: "Chegaram, mas não do jeito que deveriam",
         texto: s => `Vocês chegam ao fim da jornada. ${s.flags.escondeu ? "Mas na avaliação, os chefes descobrem o que foi escondido no relatório da primeira noite, e a confiança leva tempo para voltar. " : ""}${s.flags.colisao ? "A Akemi leva oito pontos no braço. " : ""}${s.flags.deriva || s.flags.nadou ? "O susto na correnteza do canal vira assunto da tropa por meses. " : ""}${s.flags.acucar || s.flags.deixou ? "O Seu Dirceu sobrevive, mas fica com o braço direito fraco. O médico diz que cada minuto perdido contou. " : "O Seu Dirceu se recupera bem, em parte graças a vocês. "}
 
+        ${s.flags.terral ? "No último dia, a travessia da enseada com vento terral quase levou a patrulha para fora da baía. " : ""}${s.flags.reboque ? "E a chegada foi a reboque, atrás da voadeira dos chefes. " : ""}
+
         Foi uma jornada concluída. Mas na lista de "o que faríamos diferente", sobram itens.` },
       fim_costa_ruim: { fim: true, tipo: "ruim", titulo: "Uma jornada de erros em cadeia",
-        texto: s => `A jornada termina, mas ninguém quer lembrar dela. ${s.flags.arvore || s.flags.juntos ? "O raio da primeira tarde ainda dá pesadelo na metade da patrulha. " : ""}${s.flags.teimou ? "Os chefes deixaram os machucados continuarem porque você insistiu, e isso vai ser discutido em reunião de pais. " : ""}${s.flags.acucar || s.flags.deixou ? "O Seu Dirceu ficou com sequelas do AVC que talvez pudessem ter sido menores. " : ""}${s.flags.semColete ? "E o colete do Chico ficou no deck a jornada inteira. " : ""}
+        texto: s => `A jornada termina, mas ninguém quer lembrar dela. ${s.flags.arvore || s.flags.juntos ? "O raio da primeira tarde ainda dá pesadelo na metade da patrulha. " : ""}${s.flags.teimou ? "Os chefes deixaram os machucados continuarem porque você insistiu, e isso vai ser discutido em reunião de pais. " : ""}${s.flags.acucar || s.flags.deixou ? "O Seu Dirceu ficou com sequelas do AVC que talvez pudessem ter sido menores. " : ""}${s.flags.semColete ? "E o colete do Chico ficou no deck a jornada inteira. " : ""}${s.flags.contraVento ? "No último dia, o vento terral levou a patrulha para longe da terra e esgotou o que sobrava de força. " : ""}
 
         Cada decisão parecia razoável na hora. Juntas, elas transformaram uma jornada possível numa sequência de sustos. Jogue de novo: essa história tem outros caminhos.` },
 
@@ -609,11 +645,11 @@
 
         Meses depois, a escola da vila manda uma carta para a Tropa Sênior Anhangava, com um desenho do Joaquim: quatro caiaques coloridos, oito escoteiros e um menino no meio deles.` },
       fim_vila_medio: { fim: true, tipo: "medio", titulo: "O Joaquim está bem. Vocês, mais ou menos.",
-        texto: s => `O Joaquim passa a noite em casa, ${s.flags.puxou ? "com o braço numa tipoia por causa do ombro deslocado" : s.flags.atolou ? "assustado, mas inteiro, depois de ver mais gente atolada do que esperava" : "assustado, mas inteiro"}. ${s.flags.sumidos ? "Os chefes passaram horas procurando vocês no escuro, e a Polícia Ambiental foi acionada. Esse vai ser o assunto da próxima reunião de pais. " : ""}${s.flags.culpou ? "E a patrulha vai levar um tempo para voltar a confiar no monitor. " : ""}
+        texto: s => `O Joaquim passa a noite em casa, ${s.flags.puxou ? "com o braço numa tipoia por causa do ombro deslocado" : s.flags.atolou ? "assustado, mas inteiro, depois de ver mais gente atolada do que esperava" : "assustado, mas inteiro"}. ${s.flags.sumidos ? "Os chefes passaram horas procurando vocês no escuro, e a Polícia Ambiental foi acionada. Esse vai ser o assunto da próxima reunião de pais. " : ""}${s.flags.culpou ? "E a patrulha vai levar um tempo para voltar a confiar no monitor. " : ""}${s.flags.terral || s.flags.reboque ? "E no último dia, o vento terral mostrou que ainda faltava aprender a ler a água. " : ""}
 
         A jornada é concluída, mas a avaliação final é longa. Vocês ajudaram uma comunidade, e também deram trabalho a ela.` },
       fim_vila_ruim: { fim: true, tipo: "ruim", titulo: "Visitantes que deram trabalho",
-        texto: s => `A noite termina com ${s.flags.dividiuBusca ? "duas buscas em vez de uma: a do Joaquim e a do caiaque azul" : "o Joaquim no posto de saúde"}. ${s.flags.sumidos ? "Os chefes, sem notícia de vocês, acionaram a Polícia Ambiental e passaram a noite rodando as ilhas. " : ""}${s.flags.atolou || s.flags.puxou ? "O resgate na lama deixou mais gente machucada do que precisava. " : ""}${s.flags.culpou ? "E na conversa da manhã, a culpa foi para um colega. " : ""}
+        texto: s => `A noite termina com ${s.flags.dividiuBusca ? "duas buscas em vez de uma: a do Joaquim e a do caiaque azul" : "o Joaquim no posto de saúde"}. ${s.flags.sumidos ? "Os chefes, sem notícia de vocês, acionaram a Polícia Ambiental e passaram a noite rodando as ilhas. " : ""}${s.flags.atolou || s.flags.puxou ? "O resgate na lama deixou mais gente machucada do que precisava. " : ""}${s.flags.culpou ? "E na conversa da manhã, a culpa foi para um colega. " : ""}${s.flags.contraVento ? "No último dia, o vento terral quase levou a patrulha para o mar aberto. " : ""}
 
         A jornada é cancelada no terceiro dia. Na vila, vão lembrar dos escoteiros, mas não do jeito que vocês gostariam. Jogue de novo: essa história tem outros caminhos.` },
 

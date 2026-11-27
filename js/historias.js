@@ -37,6 +37,7 @@
       `<span class="medidor">${t}<span class="barra"><i style="width:${est[k]}%"></i></span></span>`).join("")}</div></div>`;
     if (no.fim) return final(no, cab);
     const escolhas = no.escolhas.filter(e => !e.se || e.se(est));
+    if (H.embaralhar) for (let i = escolhas.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [escolhas[i], escolhas[j]] = [escolhas[j], escolhas[i]]; }
     app.innerHTML = `<div class="palco">${cab}<div class="cena">
       ${est.ultima ? `<div class="consequencia">${val(est.ultima)}</div>` : ""}
       <div class="passo-n">Decisão ${est.passo + 1}</div>

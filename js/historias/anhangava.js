@@ -33,7 +33,7 @@ window.HISTORIAS.anhangava = {
       ] },
 
     corte: { nome: "A faca da Heloísa",
-      texto: s => `${s.flags.fagulha ? "Enquanto vocês apagam uma fagulha no mato, " : "Enquanto a janta é preparada, "}a Heloísa, que entrou no escotismo há menos de dois anos, corta a cebola segurando-a na mão e cortando em direção ao dedo. A faca escorrega e faz um corte fundo na ponta do dedo. Sangra bastante.
+      texto: s => `${s.flags.fagulha ? "Enquanto vocês apagam uma fagulha no mato, " : "Enquanto a janta é preparada, "}a Heloísa corta a cebola segurando-a na mão e cortando em direção ao dedo. A faca escorrega e faz um corte fundo na ponta do dedo. Sangra bastante.
 
       A Laura corre para pegar o kit de primeiros socorros. O João lembra que a avó dele sempre colocava pó de café em corte para parar o sangue. A Júlia sugere passar álcool para não infeccionar.`,
       licao: "Sangramento: pressão direta com gaze limpa por alguns minutos e elevar a mão acima do coração. Depois, lavar com água limpa e cobrir com curativo. Pó de café, açúcar ou terra contaminam o ferimento. Álcool direto no corte machuca o tecido. Torniquete é só para hemorragias gravíssimas em braço ou perna.",
