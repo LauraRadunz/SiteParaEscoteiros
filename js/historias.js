@@ -5,7 +5,9 @@
     { id: "anhangava", nivel: "facil", rotulo: "Fácil", emoji: "🏕️", titulo: "Acampamento no Anhangava", resumo: "A Tropa Sênior Anhangava acampa na base do morro e você é o monitor de serviço. Barracas, fogo, escalada e um jogo noturno que não sai como planejado." },
     { id: "itupava", nivel: "medio", rotulo: "Médio", emoji: "⛰️", titulo: "Caminho do Itupava", resumo: "Uma travessia pela Serra do Mar com previsão de chuva, um tornozelo torcido e um rio que não para de subir." },
     { id: "picoparana", nivel: "dificil", rotulo: "Difícil", emoji: "🏔️", titulo: "Neblina no Pico Paraná", resumo: "Ataque ao cume mais alto do Sul do Brasil com uma frente fria chegando. Neblina, grampos molhados, navegação e hipotermia." },
-    { id: "cabeca", nivel: "extremo", rotulo: "Meu Deus", emoji: "🌊", titulo: "Cabeça d'água no Regional", resumo: "Céu estrelado, relâmpagos na serra e mais de cem crianças dormindo na beira do rio. Cada minuto de dúvida custa caro." },
+    { id: "cabeca", nivel: "dificil", rotulo: "Difícil", emoji: "🌊", titulo: "Cabeça d'água no Regional", resumo: "Céu estrelado, relâmpagos na serra e mais de cem crianças dormindo na beira do rio. Cada minuto de dúvida custa caro." },
+    { id: "lagamar", nivel: "dificil", rotulo: "Difícil · Longa", emoji: "🛶", titulo: "Jornada no Lagamar", resumo: "Três dias de caiaque por Guaraqueçaba até o Superagui, sem chefe por perto. Marés, raios, manguezal e uma vila caiçara. A história mais longa: cada escolha leva a um caminho e a um final diferentes." },
+    { id: null, nivel: "extremo", rotulo: "Meu Deus", emoji: "💀", titulo: "Em breve", resumo: "Uma história nova está sendo preparada para o nível mais difícil de todos." },
     { id: null, secreto: true, nivel: "secreto", rotulo: "??? Nível secreto", emoji: "⚜️", titulo: "Jamboree: Código Vermelho", resumo: "40 mil escoteiros. 150 países. Um apagão total no meio da noite. E a Tropa Anhangava no centro de tudo." },
   ];
   const MEDIDORES = { saude: "❤️ Saúde", moral: "🔥 Moral", tempo: "☀️ Luz do dia" };
@@ -39,7 +41,7 @@
       ${est.ultima ? `<div class="consequencia">${val(est.ultima)}</div>` : ""}
       <div class="passo-n">Decisão ${est.passo + 1}</div>
       <div class="narrativa">${val(no.texto).trim().split(/\n\s*\n/).map((p, i) => `<p style="animation-delay:${i * .25}s">${p}</p>`).join("")}</div>
-      <div class="escolhas">${escolhas.map((e, i) => `<button class="escolha" style="animation-delay:${.4 + i * .1}s" data-i="${no.escolhas.indexOf(e)}">${e.t}</button>`).join("")}</div>
+      <div class="escolhas">${escolhas.map((e, i) => `<button class="escolha" style="animation-delay:${.4 + i * .1}s" data-i="${no.escolhas.indexOf(e)}">${val(e.t)}</button>`).join("")}</div>
     </div></div>`;
     app.querySelectorAll(".escolha").forEach(b => b.onclick = () => escolher(no, no.escolhas[b.dataset.i], escolhas));
     scrollTo({ top: 0, behavior: "smooth" });
@@ -48,9 +50,9 @@
   function escolher(no, e, visiveis) {
     const max = Math.max(...visiveis.map(x => x.pts));
     const melhor = visiveis.find(x => x.pts === max);
-    est.hist.push({ cena: no.nome || "", t: e.t, pts: e.pts, max, melhor: melhor.t, licao: no.licao });
+    est.hist.push({ cena: no.nome || "", t: val(e.t), pts: e.pts, max, melhor: val(melhor.t), licao: no.licao });
     for (const k in e.ef || {}) est[k] = lim(est[k] + e.ef[k]);
-    (e.flag ? [].concat(e.flag) : []).forEach(f => est.flags[f] = true);
+    (e.flag ? [].concat(val(e.flag)) : []).forEach(f => est.flags[f] = true);
     est.ultima = e.fb || null; est.passo++; est.no = val(e.vai);
     render();
   }

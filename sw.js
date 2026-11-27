@@ -1,5 +1,5 @@
 /* Service worker: deixa o Rumo Norte funcionando sem internet */
-const VERSAO = "rumo-v19";
+const VERSAO = "rumo-v20";
 const FOTOS = "rumo-fotos";
 
 self.addEventListener("install", e => {
