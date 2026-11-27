@@ -80,19 +80,24 @@ A Laura pediu uma história **longa**, em que as escolhas **mudam o caminho de v
 
 ## Personagens (Tropa Sênior Anhangava)
 
-Use sempre os mesmos nomes e jeitos. "Você" (o jogador) é o monitor/monitora.
+São pessoas reais da tropa. Use os mesmos nomes e o jeito de cada um. "Você" (o jogador) é o monitor/monitora.
 
-- **Laura (17)** — a autora do site. **Sempre tem que ter um papel legal, competente e importante**, nunca figurante nem quem erra por bobeira. No Lagamar é a **navegadora** (carta náutica, tábua de marés, bússola), reconhece o AVC pelo SAMU, conta os segundos do trovão, anota o rumo, sinaliza com o espelho. Na Cabeça d'água é a dupla da ronda.
-- **Akemi (17)** — a mais experiente (canoagem, montanha); sub-monitora de confiança, calma.
-- **Chico (16)** — forte, impulsivo, apressado, empolgado; quer o caminho mais curto/rápido.
-- **Henrique (16)** — tranquilo, bom de mapa/GPS.
-- **Heloísa (17)** — **não descreva como novata, inexperiente, "entrou há menos de dois anos", chorona ou em pânico.** A Laura achou que isso virou a "personalidade" dela, e não quer. Trate a Heloísa de forma neutra, como qualquer outra pessoa da patrulha.
-- **Bia (15)** — a mais nova; primeira jornada no Lagamar.
-- **Arthur (16 no Lagamar; "acabou de fazer 15" no Anhangava — inconsistência antiga)** — no Lagamar é o remador mais forte e leva o kit de primeiros socorros; rema com a Laura no caiaque verde.
-- **Júlia, João** — patrulha Caratuva (Anhangava); a Júlia é quem fica presa no banheiro na Cabeça d'água.
-- **Guinever** — aparece no Anhangava e numa fala da Cabeça d'água. **A Laura não quer a Guinever na Jornada no Lagamar.** Não coloque sem ela pedir.
+**Os cargos da vida real servem só para entender quem é cada um. Não precisam ser repetidos nas histórias**: qualquer um pode ser monitor, sub ou só da patrulha, conforme a história pedir.
+
+- **Laura (17)** — é a autora do site. É Escoteira Lis de Ouro e sabe muito de escotismo, principalmente amarras e pioneiria. Foi bastante monitora na tropa escoteira. Na tropa sênior não teve cargo porque estudou muito para o vestibular. **Não precisa ter papel de destaque em toda história.** Na Jornada no Lagamar ela pediu um papel importante, e lá ela é a navegadora.
+- **Akemi (17)** — está no movimento escoteiro desde criança e sabe muito de escotismo, inclusive pioneiria. Foi monitora várias vezes, na tropa escoteira e na sênior. É experiente, calma e de confiança.
+- **Chico (16)** — "deixa a vida me levar, sou feliz". É meio preguiçoso, impulsivo e apressado, mas muito amigo. A Laura disse que o jeito que as histórias deram para ele "é bem ele mesmo". Na vida real teve cargo na tropa sênior.
+- **Arthur (16)** — parecido com o Chico, também feliz e de boa, mas mais calmo, compreensivo e prestativo: ele faz as coisas acontecerem. É amigo do Chico e do João.
+- **Henrique (16)** — o nerd da patrulha. Gosta de fazer as coisas, mas cansa mais e não é muito atlético. Vive com algum problema no pé (não sempre). É bom de mapa e de GPS.
+- **Heloísa (17)** — brincalhona, também "deixa a vida me levar". **Às vezes pode entrar em pânico** (não fica estranho), mas **nunca a descreva como novata, inexperiente ou "entrou há menos de dois anos"**, e não faça do medo a única característica dela.
+- **Bia (15)** — a mais nova da patrulha.
+- **João (15)** — acabou de fazer 15 anos e acabou de passar para a tropa sênior. É bagunceiro e amigo do Arthur e do Chico. Até agora só aparece de passagem (patrulha Caratuva no Anhangava e uma linha na Cabeça d'água). **Dê um papel de verdade para ele nas próximas histórias.**
+- **Guinever** — tende a entrar em pânico. Na vida real aparece de vez em quando nas atividades, então **aparece de vez em quando nas histórias também** (não em todas). **Não coloque a Guinever na Jornada no Lagamar**: a Laura pediu para tirar.
+- **Júlia** — patrulha Caratuva (Anhangava); é quem fica presa no banheiro na Cabeça d'água.
 - **Chefes:** Casara (calmo, rádio, relatórios), Andrei (escalada, primeiros socorros, avaliações diretas), Adriana (coordenação na Cabeça d'água), Júnior.
 - **Lagamar, caiaques:** 🔴 você + Bia · 🟡 Akemi + Henrique · 🔵 Chico + Heloísa · 🟢 Laura + Arthur (8 pessoas). Fora da patrulha: Seu Dirceu (pescador com AVC), Dona Cida e Joaquim (vila caiçara).
+- Inconsistência antiga: o Arthur "acabou de fazer 15" no Anhangava e tem 16 no Lagamar.
+- **Não altere as histórias que já existem para encaixar esses jeitos**: a Laura pediu para aplicar só nas próximas.
 
 ## Como escrever as histórias
 
