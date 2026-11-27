@@ -15,7 +15,7 @@
       rampa: { nome: "A rampa, 5h40",
         texto: `Jornada Sênior: três dias de caiaque pelas baías de Guaraqueçaba até a Vila da Barra do Superagui, com dois acampamentos no caminho. É a sua primeira jornada como monitor e, pela regra, a patrulha vai sozinha. Os chefes Casara e Andrei ficam em terra com uma voadeira, e o contato é pelo rádio VHF às 8h, às 12h e às 17h.
 
-        A patrulha: você e a Bia (15, primeira jornada) no caiaque vermelho; a Akemi (17, a mais experiente em canoagem) e o Henrique (16, bom de mapa) no amarelo; o Chico (16, forte e apressado) e a Heloísa (17, entrou no escotismo há menos de dois anos) no azul. E no caiaque verde vão a Laura (17), a navegadora da patrulha, com a carta náutica, a tábua de marés e a bússola sob responsabilidade dela, e a Guinever (15), a parceira de remada dela, que nunca larga o apito.
+        A patrulha: você e a Bia (15, primeira jornada) no caiaque vermelho; a Akemi (17, a mais experiente em canoagem) e o Henrique (16, bom de mapa) no amarelo; o Chico (16, forte e apressado) e a Heloísa (17, entrou no escotismo há menos de dois anos) no azul. E a Laura (17), sozinha no caiaque verde, é a navegadora da patrulha: a carta náutica, a tábua de marés e a bússola são responsabilidade dela.
 
         Rampa de Guaraqueçaba, 5h40. Previsão: 33 °C, vento fraco de manhã, rajadas e temporais isolados à tarde. Maré baixa ao meio-dia, cheia às 18h. Na conferência rápida, você e a Laura notam três coisas: o Chico amarrou o colete no deck do caiaque "porque esquenta"; a Bia trouxe só uma garrafa de 1,5 litro; e o rádio está com metade da bateria, porque o carregador ficou no carro dos chefes, que já foram embora.`,
         licao: "Na água, colete é vestido e afivelado, não carregado: ninguém consegue vestir um colete depois de cair. Num dia de calor remando, cada pessoa precisa de pelo menos 3 litros de água. E o rádio é a única linha da patrulha com o resto do mundo. Meia hora de checklist na rampa evita horas de problema na água.",
@@ -135,9 +135,9 @@
           { t: "Espalhar o grupo no mato baixo, cada um agachado em cima do colete, pés juntos, uns 5 metros entre as pessoas.", pts: 10, vai: "c_noite",
             fb: "Quarenta minutos de agonia. Um raio cai na figueira da ponta e arranca um galho do tamanho de um carro. Ninguém se machuca." },
           { t: "Todo mundo embaixo da figueira, que protege da chuva.", pts: 0, flag: "arvore", ef: { saude: -30, moral: -20 }, vai: "c_noite",
-            fb: "Um estalo ensurdecedor. O raio cai na figueira, a corrente corre pelo chão molhado e derruba os oito. A Akemi fica com as pernas dormentes por vinte minutos, e o Henrique tem uma queimadura no ombro, onde estava encostado no tronco." },
+            fb: "Um estalo ensurdecedor. O raio cai na figueira, a corrente corre pelo chão molhado e derruba os sete. A Akemi fica com as pernas dormentes por vinte minutos, e o Henrique tem uma queimadura no ombro, onde estava encostado no tronco." },
           { t: "Todos juntos embaixo da lona, abraçados para se esquentar.", pts: 4, flag: "juntos", ef: { saude: -5 }, vai: "c_noite",
-            fb: "Um raio cai na água a uns 50 metros. Vocês sentem um formigamento nos pés. Se tivesse sido mais perto, teria atingido os oito de uma vez." },
+            fb: "Um raio cai na água a uns 50 metros. Vocês sentem um formigamento nos pés. Se tivesse sido mais perto, teria atingido os sete de uma vez." },
         ] },
 
       c_noite: { nome: "O relatório",
@@ -178,7 +178,7 @@
         escolhas: [
           { t: "Quem se machucou vai com os chefes. A jornada só continua se sobrarem duplas completas e gente em condições.", pts: 10, flag: "desfalque", ef: { moral: -15 },
             vai: s => s.flags.arvore ? "fim_encerrou" : "p_manha",
-            fb: s => s.flags.arvore ? "Sem a Akemi e o Henrique, e com todo mundo abalado pelo raio, não sobra patrulha. A jornada termina aqui." : "O Chico vai para Paranaguá. Os chefes deixam um caiaque individual para a Heloísa. A jornada continua com sete." },
+            fb: s => s.flags.arvore ? "Sem a Akemi e o Henrique, e com todo mundo abalado pelo raio, não sobra patrulha. A jornada termina aqui." : "O Chico vai para Paranaguá. Os chefes deixam um caiaque individual para a Heloísa. A jornada continua com seis." },
           { t: "Pedir para todos continuarem: os feridos dizem que estão bem, e é a jornada da vida deles.", pts: 1, flag: "teimou", vai: "p_manha",
             fb: "O chefe Andrei respira fundo. \"Tá. Mas qualquer coisa, vocês me chamam.\" Ele não parece convencido." },
           { t: "Encerrar a jornada para todos: uma patrulha sai junta e volta junta.", pts: 7, vai: "fim_encerrou",
@@ -303,7 +303,7 @@
           { t: "Esperar a série passar e irem todos os caiaques juntos, remando forte pelo meio.", pts: 1, vai: "fim_barra",
             fb: "A série acaba. Vocês remam com tudo. Na metade, a primeira onda da série seguinte levanta à frente, maior que as outras." },
           { t: "Ir um caiaque de cada vez, com os outros esperando atrás da arrebentação para socorrer.", pts: 2, vai: "fim_barra",
-            fb: "O amarelo passa. O verde, da Laura e da Guinever, passa. O azul passa por pouco. Quando chega a sua vez, a onda vem de lado." },
+            fb: "O amarelo passa. O verde, da Laura, passa. O azul passa por pouco. Quando chega a sua vez, a onda vem de lado." },
         ] },
 
       fim_costa: { nome: "Fim", rota: s => { const g = graves(s); return g === 0 ? "fim_costa_bom" : g <= 2 ? "fim_costa_medio" : "fim_costa_ruim"; } },
@@ -343,8 +343,8 @@
         Vocês voltam. As ondas balançam tudo, e a Heloísa está em pânico, tentando subir em cima do caiaque virado, que gira toda vez que ela tenta.`,
         licao: "Depois de virar, a pessoa fica junto do barco: ele flutua e é bem mais fácil de ver que uma cabeça na água. Primeiro as pessoas, depois o equipamento. No resgate em T, o caiaque virado é apoiado atravessado sobre o do socorrista para esvaziar, é desvirado, e a pessoa reembarca com o socorrista segurando o barco. Ninguém deve nadar longas distâncias numa baía com vento.",
         escolhas: [
-          { t: "Fazer o resgate em T: a Laura e a Guinever, no caiaque verde, garantem o Chico, e você esvazia o caiaque azul sobre o seu, desvira e segura firme enquanto os dois reembarcam, um de cada vez.", pts: 10, flag: "emborcou", ef: { tempo: -10 }, vai: "b_temporal_agua",
-            fb: s => s.flags.semColete ? "A Guinever rema forte enquanto a Laura estica o braço, pega o colete e leva até o Chico, que se agarra a ele tossindo. Dez minutos depois, os dois estão de volta no caiaque, encharcados e assustados." : "Dez minutos depois, os dois estão de volta no caiaque, encharcados e assustados." },
+          { t: "Fazer o resgate em T: a Laura, no caiaque individual, que é o mais ágil, garante o Chico, e você esvazia o caiaque azul sobre o seu, desvira e segura firme enquanto os dois reembarcam, um de cada vez.", pts: 10, flag: "emborcou", ef: { tempo: -10 }, vai: "b_temporal_agua",
+            fb: s => s.flags.semColete ? "A Laura alcança o colete em três remadas e leva até o Chico, que se agarra a ele tossindo. Dez minutos depois, os dois estão de volta no caiaque, encharcados e assustados." : "Dez minutos depois, os dois estão de volta no caiaque, encharcados e assustados." },
           { t: "Mandar os dois nadarem empurrando o caiaque até a terra, enquanto vocês vão ao lado.", pts: 1, flag: ["emborcou", "nadaram"], ef: { saude: -25, moral: -10 }, vai: "b_temporal_agua",
             fb: "A terra parece perto, mas não chega nunca. Depois de meia hora, a Heloísa não consegue mais bater as pernas." },
           { t: "Todos se seguram nos caiaques, parados, enquanto você chama socorro pelo rádio.", pts: 5, flag: ["emborcou", "esperouAgua"], ef: { tempo: -20 }, vai: "b_temporal_agua",
@@ -485,7 +485,7 @@
           { t: "Ficar no lugar com o resto do grupo, apitar três vezes a cada cinco minutos e avisar os chefes.", pts: 10, vai: "m_espera",
             fb: "Uma hora depois, arranhados, enlameados e picados de mosquito, os dois aparecem seguindo o apito. Não acharam caminho nenhum." },
           { t: "Você e a Akemi vão atrás deles, seguindo as raízes quebradas.", pts: 2, flag: "maisPerdidos", ef: { tempo: -20, moral: -15 }, vai: "m_espera",
-            fb: "Em quinze minutos, vocês também não sabem mais voltar. Só às 15h, guiados pelo apito da Guinever, os quatro se reencontram no caiaque, destruídos." },
+            fb: "Em quinze minutos, vocês também não sabem mais voltar. Só às 15h, guiados pelo apito da Bia, os quatro se reencontram no caiaque, destruídos." },
         ] },
 
       m_espera: { nome: "A água acabando",
@@ -587,7 +587,7 @@
 
         Vocês tinham um plano seguro para o último dia. Trocaram por um convite bonito. Mar aberto não perdoa empolgação.` },
 
-      fim_costa_bom: { fim: true, tipo: "bom", titulo: "Superagui, oito de oito",
+      fim_costa_bom: { fim: true, tipo: "bom", titulo: "Superagui, sete de sete",
         texto: s => `Terceiro dia, 15h. Os quatro caiaques encostam na areia da Barra do Superagui com a patrulha inteira${s.flags.desfalque ? ", menos o Chico, que espera vocês na praia com o pé enfaixado, gritando mais alto que todo mundo" : ""}. Os chefes aplaudem da praia.
 
         Uma semana depois, chega uma mensagem da filha do Seu Dirceu: ele está se recuperando, sem sequelas graves. O médico disse que a hora que a Laura anotou na mão foi o que permitiu o tratamento.
@@ -607,7 +607,7 @@
 
         A patrulha chega ao Superagui no fim da tarde${s.flags.viaLuz ? ", depois de um caminho que ninguém tinha planejado" : ""}. Saíram da rota no primeiro dia, mas cada decisão a partir dali foi a certa.
 
-        Meses depois, a escola da vila manda uma carta para a Tropa Sênior Anhangava, com um desenho do Joaquim: quatro caiaques coloridos, oito escoteiros e um menino no meio deles.` },
+        Meses depois, a escola da vila manda uma carta para a Tropa Sênior Anhangava, com um desenho do Joaquim: quatro caiaques coloridos, sete escoteiros e um menino no meio deles.` },
       fim_vila_medio: { fim: true, tipo: "medio", titulo: "O Joaquim está bem. Vocês, mais ou menos.",
         texto: s => `O Joaquim passa a noite em casa, ${s.flags.puxou ? "com o braço numa tipoia por causa do ombro deslocado" : s.flags.atolou ? "assustado, mas inteiro, depois de ver mais gente atolada do que esperava" : "assustado, mas inteiro"}. ${s.flags.sumidos ? "Os chefes passaram horas procurando vocês no escuro, e a Polícia Ambiental foi acionada. Esse vai ser o assunto da próxima reunião de pais. " : ""}${s.flags.culpou ? "E a patrulha vai levar um tempo para voltar a confiar no monitor. " : ""}
 
